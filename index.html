@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bois Mort</title>
-<meta name="claude:search" content="Bois Mort est un jeu de survie en arène vu de dessus, jouable dans le navigateur. Tu traverses six lieux : un bunker, un hippodrome envahi de zombies, une maison hantée, les backrooms, le camp d'une secte et une île où un avion s'est écrasé, tu éclaires avec ta lampe torche et tu tires sur des vagues de créatures. Entre chaque vague, tu choisis une amélioration. Dans le style des twin-stick shooters et des jeux de survie de vagues, avec une ambiance urbex nocturne.">
+<title>Survive 30</title>
+<meta name="claude:search" content="Survive 30 est un jeu de survie en arène vu de dessus, jouable dans le navigateur. Tu traverses six lieux : un bunker, un hippodrome envahi de zombies, une maison hantée, les backrooms, le camp d'une secte et une île où un avion s'est écrasé, tu éclaires avec ta lampe torche et tu tires sur des vagues de créatures. Entre chaque vague, tu choisis une amélioration. Dans le style des twin-stick shooters et des jeux de survie de vagues, avec une ambiance urbex nocturne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ header{max-width:1240px;margin:0 auto;padding:18px 16px 10px;display:flex;align-
 header h1{font-size:clamp(32px,6vw,48px);color:var(--ink);letter-spacing:.02em}
 header p{margin:0;color:var(--mute);font-size:15px}
 </style>
-<header><h1>Bois Mort</h1><p>Tiens le plus de vagues possible. Toutes les 5 vagues, tu changes de lieu et de musique.</p></header>
+<header><h1>Survive 30</h1><p>Tiens le plus de vagues possible. Toutes les 5 vagues, tu changes de lieu et de musique.</p></header>
 
 <style>
 #wrap{position:relative;max-width:1240px;margin:0 auto;border-top:1px solid #222b20;border-bottom:1px solid #222b20;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -620,7 +620,7 @@ const SONGS={
   ch:[[0,4,7],[7,11,14],[9,12,16],[5,9,12],[0,4,7],[7,11,14],[5,9,12],[7,11,14]],
   mel:'12 - 14 16 19 - 16 -|14 - - - 11 - . .|12 - 14 16 21 - 19 -|16 - 14 - 12 - . .|12 - 14 16 19 - 24 -|23 - 21 - 19 - . .|17 - 16 - 14 - 12 -|14 - - - - - . .',
   dr:{k:'x.......x.......',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.'}},
- menu:{name:'Bois Mort',bpm:60,root:48,bass:'long',lead:'piano',pad:'trem',drone:[0,6],heart:1,stab:.1,stabEvery:8,
+ menu:{name:'Survive 30',bpm:60,root:48,bass:'long',lead:'piano',pad:'trem',drone:[0,6],heart:1,stab:.1,stabEvery:8,
   ch:[[0,3,7],[0,3,6],[-4,0,3],[-5,-1,2],[3,7,10],[1,6,9],[-2,2,5],[-1,2,6]],
   mel:'12 - - - 11 - - -|15 - - - 14 - - -|12 - - - 18 - - -|17 - - - - - - -|12 - 15 - 18 - 17 -|15 - 14 - 12 - 11 -|12 - - - 6 - - -|0 - - - - - - -'}
 };
@@ -1026,7 +1026,7 @@ function saveCloud(now){if(!ACC.token)return;clearTimeout(saveTm);const go=()=>r
 async function flushEarn(){if(!ACC.token||ACC.pend<=0||ACC.busy)return;ACC.busy=true;try{while(ACC.pend>0){const a=Math.min(300,ACC.pend);ACC.pend-=a;const bal=await rpc('bm_earn',{p_token:ACC.token,p_amount:a});if(typeof bal==='number')SH.j=bal+ACC.pend}}catch(e){}ACC.busy=false}
 let authTab='login';
 function authScreen(msg){state='menu';ov.className='';const reg=authTab==='reg';
- ov.innerHTML=`<div class="card"><h2>Bois Mort</h2><p>Connecte-toi pour garder tes jetons, tes achats et tes records, et les retrouver sur n'importe quel appareil.</p>
+ ov.innerHTML=`<div class="card"><h2>Survive 30</h2><p>Connecte-toi pour garder tes jetons, tes achats et tes records, et les retrouver sur n'importe quel appareil.</p>
  <div class="seg" style="justify-content:center;margin-bottom:12px"><button data-at="login" class="${reg?'':'on'}">Se connecter</button><button data-at="reg" class="${reg?'on':''}">Créer un compte</button></div>
  <form id="authf" class="authf" novalidate><input id="au_p" autocomplete="username" placeholder="Pseudo" maxlength="16" aria-label="Pseudo"><input id="au_m" type="password" autocomplete="${reg?'new-password':'current-password'}" placeholder="Mot de passe" maxlength="72" aria-label="Mot de passe">${reg?'<input id="au_m2" type="password" autocomplete="new-password" placeholder="Confirme le mot de passe" maxlength="72" aria-label="Confirme le mot de passe"><small style="color:var(--mute)">Pseudo : 3 à 16 caractères (lettres, chiffres, _ ou -). Mot de passe : au moins 6 caractères.</small>':''}
  <p id="au_e" role="alert" style="color:#ff7a5a;min-height:1.4em;margin:2px 0"></p><button class="go" id="au_go" type="submit">${reg?'Créer mon compte':'Se connecter'}</button></form>
@@ -1044,7 +1044,7 @@ async function doAuth(){const reg=authTab==='reg',ps=ov.querySelector('#au_p').v
  catch(e){er.textContent=AUTHERR[e.code]||'Impossible de joindre le serveur. Vérifie ta connexion.';bt.disabled=false;bt.textContent=reg?'Créer mon compte':'Se connecter'}}
 async function logout(){const t=ACC.token;ACC.token=null;ACC.pseudo=null;ACC.pend=0;try{localStorage.removeItem('bm-token')}catch(e){}if(t)rpc('bm_logout',{p_token:t}).catch(()=>{});
  SH={j:0,own:['pistolet','classique','blanche'],w:'pistolet',s:'classique',l:'blanche'};ADM.on=false;ADM.god=false;BEST={};ST={games:0,wins:0,kills:0,colosses:0,bestWave:0,bestCombo:0,time:0};loadBest();stats();authScreen()}
-async function boot(){if(ACC.token){ov.innerHTML='<div class="card"><h2>Bois Mort</h2><p>Connexion…</p></div>';ov.hidden=false;
+async function boot(){if(ACC.token){ov.innerHTML='<div class="card"><h2>Survive 30</h2><p>Connexion…</p></div>';ov.hidden=false;
   try{applyProfile(await rpc('bm_profile',{p_token:ACC.token}));menu();return}
   catch(e){if(String(e.code).includes('session')){ACC.token=null;try{localStorage.removeItem('bm-token')}catch(_){}}else{authScreen('Impossible de joindre le serveur. Vérifie ta connexion, ou joue sans compte.');return}}}
  authScreen()}
@@ -1230,7 +1230,7 @@ ov.addEventListener('click',e=>{
  if(e.target.closest('#jkr')){JK.on=false;JK.i=-1;menu();return}const lz=e.target.closest('.lieu');if(lz){jump(+lz.dataset.w);return}if(e.target.closest('#vf')){jump(MAPS.length*5);skip();return}const b=e.target.closest('.up');if(b)pick(+b.dataset.i);if(e.target.closest('.go')&&!e.target.closest('#authf'))start()});
 
 function menu(){if(AU.ctx)playMusic(MENU_I);else stopMusic();
- ov.innerHTML=`<div class="card"><h2>Bois Mort</h2>${ACC.token?`<p style="font-size:14px;color:var(--mute);margin:4px 0">Connecté : <b style="color:var(--ink)">${escH(ACC.pseudo)}</b>${ADM.on?' · admin':''} · <button class="lnk" id="logout">Se déconnecter</button></p>`:`<p style="font-size:14px;color:var(--mute);margin:4px 0">Mode invité, rien n'est sauvegardé · <button class="lnk" id="tologin">Se connecter</button></p>`}<p style="color:var(--lamp);margin-bottom:-4px">Difficulté : ${DIFF[SET.diff].n}</p><p>Six lieux de tournage, six cauchemars : un bunker, un hippodrome envahi de zombies, une maison hantée, les backrooms, le camp d'une secte et une île où un avion s'est écrasé. Garde ta lampe braquée sur ce qui rôde et tiens jusqu'au bout.</p><button class="go">Descendre dans le bunker</button> <button class="ghost opset" style="min-height:44px">Paramètres</button> <button class="ghost" id="stb" style="min-height:44px">Statistiques</button> <button class="ghost" id="jk" style="min-height:44px">Musiques</button> <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button></div>`;ov.hidden=false;
+ ov.innerHTML=`<div class="card"><h2>Survive 30</h2>${ACC.token?`<p style="font-size:14px;color:var(--mute);margin:4px 0">Connecté : <b style="color:var(--ink)">${escH(ACC.pseudo)}</b>${ADM.on?' · admin':''} · <button class="lnk" id="logout">Se déconnecter</button></p>`:`<p style="font-size:14px;color:var(--mute);margin:4px 0">Mode invité, rien n'est sauvegardé · <button class="lnk" id="tologin">Se connecter</button></p>`}<p style="color:var(--lamp);margin-bottom:-4px">Difficulté : ${DIFF[SET.diff].n}</p><p>Six lieux de tournage, six cauchemars : un bunker, un hippodrome envahi de zombies, une maison hantée, les backrooms, le camp d'une secte et une île où un avion s'est écrasé. Garde ta lampe braquée sur ce qui rôde et tiens jusqu'au bout.</p><button class="go">Descendre dans le bunker</button> <button class="ghost opset" style="min-height:44px">Paramètres</button> <button class="ghost" id="stb" style="min-height:44px">Statistiques</button> <button class="ghost" id="jk" style="min-height:44px">Musiques</button> <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button></div>`;ov.hidden=false;
 }
 function start(){setEl.hidden=true;JK.on=false;JK.i=-1;ov.className='';shop.hidden=true;reset();ov.hidden=true;state='play';try{cv.focus()}catch(e){}}
 function gameOver(){
@@ -1508,7 +1508,7 @@ function credits(){
  const bulbs=lamps.length;
  ov.className='cr';
  ov.innerHTML=`<div class="roll" style="--h:${cssH}px">
-  <h2>Bois Mort</h2><p class="lead">Tu as survécu à la nuit.</p>
+  <h2>Survive 30</h2><p class="lead">Tu as survécu à la nuit.</p>
   <h3>Ta nuit</h3><p>${MAPS.length*5} vagues sur ${MAPS.length*5}</p><p>${kills} créatures abattues</p><p>${m} min ${sx} s dans le noir</p><p>Score final ${score}</p>
   <h3>Une idée de</h3><p>Quentin</p>
   <h3>Créé par</h3><p>Quentin et Claude</p>
