@@ -102,6 +102,13 @@ header p{margin:0;color:var(--mute);font-size:15px}
 .authf{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:0 auto}
 .authf input{min-height:46px;font-size:16px;background:#0e130d;color:var(--ink);border:1px solid #34402f;border-radius:6px;padding:0 12px}
 .authf input:focus{outline:2px solid var(--lamp);outline-offset:1px}
+.fr{max-width:460px;margin:0 auto;text-align:left}
+.fr form{display:flex;gap:8px;margin:10px 0 16px}.fr form input{flex:1;min-height:44px;font-size:16px;background:#0e130d;color:var(--ink);border:1px solid #34402f;border-radius:6px;padding:0 12px}
+.fr h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px;font-weight:600}
+.fr ul{list-style:none;padding:0;margin:0}.fr li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1f281d}
+.fr li .nm{flex:1;min-width:0}.fr li .nm small{display:block;color:var(--mute);font-size:12px}
+.fr .dot{width:9px;height:9px;border-radius:50%;background:#4a5247;flex:none}.fr .dot.on{background:#5fd068;box-shadow:0 0 6px #5fd068}
+.fr li button{min-height:36px;padding:0 12px;font-size:14px}.fr .vide{color:var(--mute);font-size:14px;margin:4px 0}
 .lnk{background:none;border:0;color:var(--lamp);text-decoration:underline;padding:0;font:inherit;cursor:pointer;min-height:auto}
 .rar{font-style:normal;font-size:12px;font-weight:600;border:1px solid;border-radius:20px;padding:1px 8px;align-self:flex-start}
 .it b{font-family:"Big Shoulders Stencil Display",Impact,sans-serif;font-size:22px;color:var(--ink)}
@@ -1026,7 +1033,7 @@ async function rpc(fn,args){
 }
 const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function applyShop(pr){if(!pr)return;SH={j:pr.tokens+ACC.pend,own:pr.owned,w:pr.w,s:pr.s,l:pr.l};ADM.on=!!pr.is_admin}
-function applyProfile(pr){if(!pr)return;ACC.pseudo=pr.pseudo;applyShop(pr);if(pr.stats)ST={...ST,...pr.stats};if(pr.settings&&Object.keys(pr.settings).length)SET={...SET,...pr.settings};BEST=pr.best||{};loadBest();stats();setVol()}
+function applyProfile(pr){if(!pr)return;ACC.pseudo=pr.pseudo;setTimeout(frStart,0);applyShop(pr);if(pr.stats)ST={...ST,...pr.stats};if(pr.settings&&Object.keys(pr.settings).length)SET={...SET,...pr.settings};BEST=pr.best||{};loadBest();stats();setVol()}
 let saveTm=0;
 function saveCloud(now){if(!ACC.token)return;clearTimeout(saveTm);const go=()=>rpc('bm_save',{p_token:ACC.token,p_stats:ST,p_best:BEST,p_settings:SET}).catch(()=>{});if(now)go();else saveTm=setTimeout(go,1500)}
 async function flushEarn(){if(!ACC.token||ACC.pend<=0||ACC.busy)return;ACC.busy=true;try{while(ACC.pend>0){const a=Math.min(300,ACC.pend);ACC.pend-=a;const bal=await rpc('bm_earn',{p_token:ACC.token,p_amount:a});if(typeof bal==='number')SH.j=bal+ACC.pend}}catch(e){}ACC.busy=false}
@@ -1038,6 +1045,21 @@ function authScreen(msg){state='menu';ov.className='';const reg=authTab==='reg';
  <p id="au_e" role="alert" style="color:#ff7a5a;min-height:1.4em;margin:2px 0"></p><button class="go" id="au_go" type="submit">${reg?'Créer mon compte':'Se connecter'}</button></form>
  <button class="ghost" id="guest" style="margin-top:16px;min-height:44px">Jouer sans compte (rien n'est sauvegardé)</button></div>`;
  ov.hidden=false;if(msg)ov.querySelector('#au_e').textContent=msg;setTimeout(()=>{const i=ov.querySelector('#au_p');if(i)i.focus()},50)}
+const FR={data:null,inc:0,tm:0};
+const FRERR={introuvable:"Aucun joueur avec ce pseudo.",soi_meme:"C'est ton propre pseudo.",deja_ami:'Vous êtes déjà amis.',deja_envoye:'Demande déjà envoyée.',trop_demandes:'Trop de demandes en attente.',trop_amis:"Tu as atteint 100 amis."};
+async function frPoll(){if(!ACC.token)return;try{FR.data=await rpc('bm_friends',{p_token:ACC.token});FR.inc=FR.data.incoming.length;if(ov.querySelector('.fr'))frScreen();else{const b=ov.querySelector('#amis');if(b)b.innerHTML='Amis'+(FR.inc?` <b style="color:#ff7a5a">(${FR.inc})</b>`:'')}}catch(e){}}
+function frStart(){clearInterval(FR.tm);frPoll();FR.tm=setInterval(frPoll,60000)}
+function frScreen(msg,isErr){const d=FR.data||{friends:[],incoming:[],outgoing:[]};const keep=ov.querySelector('#fr_p');const typed=keep?keep.value:'';
+ const li=(p,inner)=>`<li>${inner}</li>`;
+ ov.innerHTML=`<div class="card"><h2>Amis</h2><div class="fr">
+ <form id="frf" novalidate><input id="fr_p" placeholder="Pseudo d'un joueur" maxlength="16" autocomplete="off" aria-label="Pseudo d'un joueur"><button class="go" id="fr_go" type="submit" style="min-height:44px">Ajouter</button></form>
+ <p id="fr_m" role="status" style="min-height:1.3em;margin:-8px 0 4px;font-size:14px;color:${isErr?'#ff7a5a':'#9fe0a5'}">${msg?escH(msg):''}</p>
+ ${d.incoming.length?`<h3>Demandes reçues</h3><ul>${d.incoming.map(p=>li(p,`<span class="nm">${escH(p)}</span><button class="go" data-fa="${escH(p)}">Accepter</button><button class="ghost" data-fr="${escH(p)}">Refuser</button>`)).join('')}</ul>`:''}
+ <h3>Mes amis${d.friends.length?' · '+d.friends.length:''}</h3>${d.friends.length?`<ul>${d.friends.map(f=>li(f.pseudo,`<span class="dot${f.online?' on':''}" title="${f.online?'En ligne':'Hors ligne'}"></span><span class="nm">${escH(f.pseudo)}<small>${f.online?'En ligne':'Hors ligne'} · record ${f.best} · vague max ${f.wave}</small></span><button class="ghost" data-fx="${escH(f.pseudo)}">Retirer</button>`)).join('')}</ul>`:'<p class="vide">Pas encore d\'amis. Ajoute-les avec leur pseudo.</p>'}
+ ${d.outgoing.length?`<h3>En attente</h3><ul>${d.outgoing.map(p=>li(p,`<span class="nm">${escH(p)}<small>Demande envoyée</small></span><button class="ghost" data-fx="${escH(p)}">Annuler</button>`)).join('')}</ul>`:''}
+ </div><button class="ghost" id="fr_back" style="margin-top:18px;min-height:44px">Retour</button></div>`;
+ ov.hidden=false;const i=ov.querySelector('#fr_p');if(i&&typed&&!msg)i.value=typed}
+async function frAct(fn,args,okMsg){try{FR.data=await rpc(fn,{p_token:ACC.token,...args});FR.inc=FR.data.incoming.length;frScreen(okMsg)}catch(e){frScreen(FRERR[e.code]||'Connexion au serveur impossible, réessaie.',true)}}
 const AUTHERR={pseudo_invalide:'Pseudo : 3 à 16 caractères, lettres, chiffres, _ ou -.',mdp_invalide:'Mot de passe : au moins 6 caractères.',pseudo_pris:'Ce pseudo est déjà pris.',identifiants:'Pseudo ou mot de passe incorrect.',bloque:"Trop d'essais. Réessaie dans 2 minutes."};
 async function doAuth(){const reg=authTab==='reg',ps=ov.querySelector('#au_p').value.trim(),pw=ov.querySelector('#au_m').value,er=ov.querySelector('#au_e'),bt=ov.querySelector('#au_go');
  if(!/^[A-Za-z0-9_-]{3,16}$/.test(ps)){er.textContent=AUTHERR.pseudo_invalide;return}
@@ -1048,7 +1070,7 @@ async function doAuth(){const reg=authTab==='reg',ps=ov.querySelector('#au_p').v
   if(r&&r.error){er.textContent=AUTHERR[r.error]||'Erreur, réessaie.';bt.disabled=false;bt.textContent=reg?'Créer mon compte':'Se connecter';return}
   ACC.token=r.token;try{localStorage.setItem('bm-token',r.token)}catch(e){}applyProfile(r.profile);menu()}
  catch(e){er.textContent=AUTHERR[e.code]||'Impossible de joindre le serveur. Vérifie ta connexion.';bt.disabled=false;bt.textContent=reg?'Créer mon compte':'Se connecter'}}
-async function logout(){const t=ACC.token;ACC.token=null;ACC.pseudo=null;ACC.pend=0;try{localStorage.removeItem('bm-token')}catch(e){}if(t)rpc('bm_logout',{p_token:t}).catch(()=>{});
+async function logout(){clearInterval(FR.tm);FR.data=null;FR.inc=0;const t=ACC.token;ACC.token=null;ACC.pseudo=null;ACC.pend=0;try{localStorage.removeItem('bm-token')}catch(e){}if(t)rpc('bm_logout',{p_token:t}).catch(()=>{});
  SH={j:0,own:['pistolet','classique','blanche'],w:'pistolet',s:'classique',l:'blanche'};ADM.on=false;ADM.god=false;BEST={};ST={games:0,wins:0,kills:0,colosses:0,bestWave:0,bestCombo:0,time:0};loadBest();stats();authScreen()}
 async function boot(){if(ACC.token){ov.innerHTML='<div class="card"><h2>Survive 30</h2><p>Connexion…</p></div>';ov.hidden=false;
   try{applyProfile(await rpc('bm_profile',{p_token:ACC.token}));menu();return}
@@ -1221,22 +1243,27 @@ function showStats(){const h=Math.floor(ST.time/3600),m=Math.floor(ST.time%3600/
 function juke(){JK.on=true;ov.innerHTML=`<div class="card"><h2>Bande originale</h2><p>Clique sur un morceau pour l'écouter. « Calme » fait entendre la musique quand tout va bien, « Monstres autour » la fait entendre en plein combat.</p>
  <div class="lx">${JKL.map(([i,l])=>`<button class="ghost jkt" data-i="${i}" style="${JK.i===i?'border-color:var(--lamp);color:var(--lamp)':''}">${JK.i===i?'▶ ':''}${THEMES[i].song.name}<br><small style="color:var(--mute)">${l}</small></button>`).join('')}</div>
  <div class="lx" style="margin-top:14px"><button class="ghost jkm" data-m="0" style="${!JK.tense?'border-color:var(--lamp);color:var(--lamp)':''}">Calme</button><button class="ghost jkm" data-m="1" style="${JK.tense?'border-color:var(--lamp);color:var(--lamp)':''}">Monstres autour</button><button class="ghost" id="jks">Arrêter</button><button class="go" id="jkr">Retour</button></div></div>`;ov.hidden=false}
- ov.addEventListener('submit',e=>{if(e.target.id==='authf'){e.preventDefault();doAuth()}});
+ ov.addEventListener('submit',e=>{if(e.target.id==='authf'){e.preventDefault();doAuth()}if(e.target.id==='frf'){e.preventDefault();const v=ov.querySelector('#fr_p').value.trim();if(!/^[A-Za-z0-9_-]{3,16}$/.test(v)){frScreen('Pseudo invalide.',true);return}frAct('bm_friend_request',{p_pseudo:v},'Demande envoyée à '+v+'.')}});
 ov.addEventListener('click',e=>{
  const at=e.target.closest('[data-at]');if(at){authTab=at.dataset.at;authScreen();return}
  if(e.target.closest('#guest')){ACC.token=null;menu();return}
  if(e.target.closest('#logout')){logout();return}
  if(e.target.closest('#tologin')){authTab='login';authScreen();return}
+ if(e.target.closest('#amis')){frScreen();frPoll();return}
+ if(e.target.closest('#fr_back')){menu();return}
+ const fa=e.target.closest('[data-fa]');if(fa){frAct('bm_friend_respond',{p_pseudo:fa.dataset.fa,p_accept:true},'Vous êtes maintenant amis.');return}
+ const fr=e.target.closest('[data-fr]');if(fr){frAct('bm_friend_respond',{p_pseudo:fr.dataset.fr,p_accept:false});return}
+ const fx=e.target.closest('[data-fx]');if(fx){if(!fx.dataset.ok){fx.dataset.ok=1;fx.textContent='Confirmer ?';return}frAct('bm_friend_remove',{p_pseudo:fx.dataset.fx});return}
  if(e.target.closest('#stb')){try{showStats()}catch(err){}return}
  if(e.target.closest('#str')){menu();return}
  if(e.target.closest('#jk')){au();JK.i=-1;stopMusic(.3);juke();return}
  const jt=e.target.closest('.jkt');if(jt){au();JK.i=+jt.dataset.i;MUS.i=-3;playMusic(JK.i);juke();return}
  const jm=e.target.closest('.jkm');if(jm){JK.tense=jm.dataset.m==='1';juke();return}
  if(e.target.closest('#jks')){JK.i=-1;stopMusic(.4);juke();return}
- if(e.target.closest('#jkr')){JK.on=false;JK.i=-1;menu();return}const lz=e.target.closest('.lieu');if(lz){jump(+lz.dataset.w);return}if(e.target.closest('#vf')){jump(MAPS.length*5);skip();return}const b=e.target.closest('.up');if(b)pick(+b.dataset.i);if(e.target.closest('.go')&&!e.target.closest('#authf'))start()});
+ if(e.target.closest('#jkr')){JK.on=false;JK.i=-1;menu();return}const lz=e.target.closest('.lieu');if(lz){jump(+lz.dataset.w);return}if(e.target.closest('#vf')){jump(MAPS.length*5);skip();return}const b=e.target.closest('.up');if(b)pick(+b.dataset.i);if(e.target.closest('.go')&&!e.target.closest('#authf')&&!e.target.closest('.fr'))start()});
 
 function menu(){if(AU.ctx)playMusic(MENU_I);else stopMusic();
- ov.innerHTML=`<div class="card"><h2>Survive 30</h2>${ACC.token?`<p style="font-size:14px;color:var(--mute);margin:4px 0">Connecté : <b style="color:var(--ink)">${escH(ACC.pseudo)}</b>${ADM.on?' · admin':''} · <button class="lnk" id="logout">Se déconnecter</button></p>`:`<p style="font-size:14px;color:var(--mute);margin:4px 0">Mode invité, rien n'est sauvegardé · <button class="lnk" id="tologin">Se connecter</button></p>`}<p style="color:var(--lamp);margin-bottom:-4px">Difficulté : ${DIFF[SET.diff].n}</p><p>Six lieux de tournage, six cauchemars : un bunker, un hippodrome envahi de zombies, une maison hantée, les backrooms, le camp d'une secte et une île où un avion s'est écrasé. Garde ta lampe braquée sur ce qui rôde et tiens jusqu'au bout.</p><button class="go">Descendre dans le bunker</button> <button class="ghost opset" style="min-height:44px">Paramètres</button> <button class="ghost" id="stb" style="min-height:44px">Statistiques</button> <button class="ghost" id="jk" style="min-height:44px">Musiques</button> <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button></div>`;ov.hidden=false;
+ ov.innerHTML=`<div class="card"><h2>Survive 30</h2>${ACC.token?`<p style="font-size:14px;color:var(--mute);margin:4px 0">Connecté : <b style="color:var(--ink)">${escH(ACC.pseudo)}</b>${ADM.on?' · admin':''} · <button class="lnk" id="logout">Se déconnecter</button></p>`:`<p style="font-size:14px;color:var(--mute);margin:4px 0">Mode invité, rien n'est sauvegardé · <button class="lnk" id="tologin">Se connecter</button></p>`}<p style="color:var(--lamp);margin-bottom:-4px">Difficulté : ${DIFF[SET.diff].n}</p><p>Six lieux de tournage, six cauchemars : un bunker, un hippodrome envahi de zombies, une maison hantée, les backrooms, le camp d'une secte et une île où un avion s'est écrasé. Garde ta lampe braquée sur ce qui rôde et tiens jusqu'au bout.</p><button class="go">Descendre dans le bunker</button> <button class="ghost opset" style="min-height:44px">Paramètres</button> <button class="ghost" id="stb" style="min-height:44px">Statistiques</button> <button class="ghost" id="jk" style="min-height:44px">Musiques</button>${ACC.token?`<button class="ghost" id="amis" style="min-height:44px">Amis${FR.inc?` <b style="color:#ff7a5a">(${FR.inc})</b>`:''}</button>`:''} <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button></div>`;ov.hidden=false;
 }
 function start(){setEl.hidden=true;JK.on=false;JK.i=-1;ov.className='';shop.hidden=true;reset();ov.hidden=true;state='play';try{cv.focus()}catch(e){}}
 function gameOver(){
@@ -1255,7 +1282,7 @@ document.getElementById('pz').onclick=()=>state==='pause'?pause(false):pause();
 // ---------- Entrées ----------
 addEventListener('keydown',e=>{
  if(e.target&&e.target.tagName==='INPUT')return;
- if(ov.querySelector('#authf')&&!ov.hidden)return;
+ if((ov.querySelector('#authf')||ov.querySelector('.fr'))&&!ov.hidden)return;
  if(!setEl.hidden){if(e.code==='Escape'){setEl.hidden=true;if(state==='menu')menu()}return}
  if(!shop.hidden){if(e.code==='Escape'||e.code==='KeyB')closeShop();return}
  au();if(e.code==='KeyV'){cycleSnd();return}
