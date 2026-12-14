@@ -1365,6 +1365,7 @@ ov.addEventListener('click',e=>{
  if(e.target.closest('#tologin')){authTab='login';authScreen();return}
  if(e.target.closest('#amis')){frScreen();frPoll();return}
  if(e.target.closest('#grp')){grpScreen();return}
+ if(e.target.closest('#revive')){revive();return}
  if(e.target.closest('#g_new')){netCreate();return}
  if(e.target.closest('#g_go')){netStartGame();return}
  if(e.target.closest('#g_quit')){netLeave();return}
@@ -1392,10 +1393,16 @@ function menu(){if(AU.ctx)playMusic(MENU_I);else stopMusic();
 function start(){setEl.hidden=true;JK.on=false;JK.i=-1;ov.className='';shop.hidden=true;reset();ov.hidden=true;state='play';try{cv.focus()}catch(e){}}
 function gameOver(){
  state='over';stopMusic(.6);SFX.over();flushEarn();ST.games++;ST.time+=playT;if(!cheat)ST.bestWave=Math.max(ST.bestWave,wave);saveST();if(!cheat&&score>best){best=score;BEST[SET.diff]=best;}
- ov.innerHTML=`<div class="card"><h2>La nuit t'a eu</h2><p>Tombé à la vague ${wave}, dans ce lieu : ${M.name}. ${kills} créatures abattues.<br>Score <b style="color:var(--lamp)">${score}</b> · Record ${best}</p><button class="go">Rejouer</button> <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button></div>`;ov.hidden=false;
+ ov.innerHTML=`<div class="card"><h2>La nuit t'a eu</h2><p>Tombé à la vague ${wave}, dans ce lieu : ${M.name}. ${kills} créatures abattues.<br>Score <b style="color:var(--lamp)">${score}</b> · Record ${best}</p><button class="go">Rejouer</button> <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button>${NET.on?'':`<div style="margin-top:14px"><button class="ghost" id="revive" style="min-height:44px;border-color:#ffb347;color:#ffd27a" ${SH.j<3000?'disabled':''}>Revivre à la vague ${wave} · 3 000 jetons</button><p id="rv_m" style="font-size:13px;color:var(--mute);margin:6px 0 0">${SH.j<3000?`Il te manque ${3000-SH.j} jetons pour revivre.`:'Tu repars au début de cette vague, avec tes améliorations et ta vie au maximum.'}</p></div>`}</div>`;ov.hidden=false;
  ov.querySelector('.go').focus();
  if(NET.on){NET.started=false;NET.ready={};p.dead=false;ov.innerHTML=`<div class="card"><h2>La nuit vous a eus</h2><p>Vague ${wave}, dans ce lieu : ${M.name}. Tu as abattu ${kills} créatures.<br>Ton score <b style="color:var(--lamp)">${score}</b></p><button class="go" id="g_lobby">Retour au groupe</button> <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button></div>`;sayHi()}
 }
+async function revive(){const b=ov.querySelector('#revive'),m=ov.querySelector('#rv_m');if(!b||b.disabled||state!=='over')return;
+ if(SH.j<3000){m.textContent='Pas assez de jetons.';return}
+ b.disabled=true;b.textContent='Paiement…';
+ if(ACC.token){try{await flushEarn();const nb=await rpc('bm_revive',{p_token:ACC.token});SH.j=nb+ACC.pend}catch(e){b.disabled=false;b.textContent='Revivre à la vague '+wave+' · 3 000 jetons';m.textContent=e.code==='pas_assez'?'Pas assez de jetons.':'Connexion au serveur impossible, réessaie.';m.style.color='#ff7a5a';return}}
+ else SH.j-=3000;
+ SFX.heal&&SFX.heal();en=[];bu=[];pk=[];pa=[];p.hp=p.max;p.dead=false;p.inv=2.5;p.rel=0;p.mag=S.mag;combo=0;wave--;nextWave();banner='Vague '+wave;sub='Deuxième chance';bannerT=3;playMusic(mapI);ov.hidden=true;state='play';try{cv.focus()}catch(e){}}
 function pause(on){
  if(NET.on&&NET.started){if(on===false||!ov.hidden&&ov.querySelector('#c_res')){ov.hidden=true}else if(state==='play'&&ov.hidden)coopMenu();return}
  if(state==='play'&&on!==false){state='pause';setVol();ov.innerHTML=`<div class="card"><h2>Pause</h2><p>Les ombres attendent.</p><div class="lx"><button class="go" id="res">Reprendre</button><button class="ghost opset" style="min-height:44px">Paramètres</button><button class="ghost" id="rst" style="min-height:44px">Recommencer</button><button class="ghost" id="qt" style="min-height:44px">Quitter au menu</button></div></div>`;ov.hidden=false;ov.querySelector('#res').onclick=e=>{e.stopPropagation();pause(false)};ov.querySelector('#rst').onclick=e=>{e.stopPropagation();start()};ov.querySelector('#qt').onclick=e=>{e.stopPropagation();flushEarn();state='menu';en=[];bu=[];menu()}}
