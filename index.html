@@ -1208,7 +1208,9 @@ const keys={};let mouse={x:0,y:0,down:0,sx:0,sy:0},moveT=null,aimT=null,touchMod
 let dpr=1,cssW=0,cssH=0,scale=1,cam={x:0,y:0},time=0;
 const mapFor=w=>Math.floor((w-1)/5)%MAPS.length;
 
+let revW=0;
 function reset(){
+ revW=0;
  p={x:0,y:0,r:13,hp:100,max:100,spd:190,ang:0,fire:0,mag:12,rel:0};
  U={dmg:1,rate:1,pierce:0,multi:1,light:1,mag:0,rel:1};stats();p.mag=S.mag;
  en=[];bu=[];pa=[];pk=[];flashes=[];wave=0;score=0;shake=0;hurt=0;kills=0;mapI=-1;cheat=false;kt={rodeur:0,coureur:0,colosse:0};playT=0;infinite=false;wt=0;dawn=0;
@@ -1393,7 +1395,7 @@ function menu(){if(AU.ctx)playMusic(MENU_I);else stopMusic();
 function start(){setEl.hidden=true;JK.on=false;JK.i=-1;ov.className='';shop.hidden=true;reset();ov.hidden=true;state='play';try{cv.focus()}catch(e){}}
 function gameOver(){
  state='over';stopMusic(.6);SFX.over();flushEarn();ST.games++;ST.time+=playT;if(!cheat)ST.bestWave=Math.max(ST.bestWave,wave);saveST();if(!cheat&&score>best){best=score;BEST[SET.diff]=best;}
- ov.innerHTML=`<div class="card"><h2>La nuit t'a eu</h2><p>Tombé à la vague ${wave}, dans ce lieu : ${M.name}. ${kills} créatures abattues.<br>Score <b style="color:var(--lamp)">${score}</b> · Record ${best}</p><button class="go">Rejouer</button> <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button>${NET.on?'':`<div style="margin-top:14px"><button class="ghost" id="revive" style="min-height:44px;border-color:#ffb347;color:#ffd27a" ${SH.j<3000?'disabled':''}>Revivre à la vague ${wave} · 3 000 jetons</button><p id="rv_m" style="font-size:13px;color:var(--mute);margin:6px 0 0">${SH.j<3000?`Il te manque ${3000-SH.j} jetons pour revivre.`:'Tu repars au début de cette vague, avec tes améliorations et ta vie au maximum.'}</p></div>`}</div>`;ov.hidden=false;
+ ov.innerHTML=`<div class="card"><h2>La nuit t'a eu</h2><p>Tombé à la vague ${wave}, dans ce lieu : ${M.name}. ${kills} créatures abattues.<br>Score <b style="color:var(--lamp)">${score}</b> · Record ${best}</p><button class="go">Rejouer</button> <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button>${NET.on?'':revW===wave?`<p style="margin-top:14px;font-size:14px;color:#ff7a5a">Tu as déjà utilisé ta deuxième chance sur cette vague. Il faut tout recommencer.</p>`:`<div style="margin-top:14px"><button class="ghost" id="revive" style="min-height:44px;border-color:#ffb347;color:#ffd27a" ${SH.j<3000?'disabled':''}>Revivre à la vague ${wave} · 3 000 jetons</button><p id="rv_m" style="font-size:13px;color:var(--mute);margin:6px 0 0">${SH.j<3000?`Il te manque ${3000-SH.j} jetons pour revivre.`:'Tu repars au début de cette vague, avec tes améliorations et ta vie au maximum.'}</p></div>`}</div>`;ov.hidden=false;
  ov.querySelector('.go').focus();
  if(NET.on){NET.started=false;NET.ready={};p.dead=false;ov.innerHTML=`<div class="card"><h2>La nuit vous a eus</h2><p>Vague ${wave}, dans ce lieu : ${M.name}. Tu as abattu ${kills} créatures.<br>Ton score <b style="color:var(--lamp)">${score}</b></p><button class="go" id="g_lobby">Retour au groupe</button> <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button></div>`;sayHi()}
 }
@@ -1402,7 +1404,7 @@ async function revive(){const b=ov.querySelector('#revive'),m=ov.querySelector('
  b.disabled=true;b.textContent='Paiement…';
  if(ACC.token){try{await flushEarn();const nb=await rpc('bm_revive',{p_token:ACC.token});SH.j=nb+ACC.pend}catch(e){b.disabled=false;b.textContent='Revivre à la vague '+wave+' · 3 000 jetons';m.textContent=e.code==='pas_assez'?'Pas assez de jetons.':'Connexion au serveur impossible, réessaie.';m.style.color='#ff7a5a';return}}
  else SH.j-=3000;
- SFX.heal&&SFX.heal();en=[];bu=[];pk=[];pa=[];p.hp=p.max;p.dead=false;p.inv=2.5;p.rel=0;p.mag=S.mag;combo=0;wave--;nextWave();banner='Vague '+wave;sub='Deuxième chance';bannerT=3;playMusic(mapI);ov.hidden=true;state='play';try{cv.focus()}catch(e){}}
+ SFX.heal&&SFX.heal();en=[];bu=[];pk=[];pa=[];p.hp=p.max;p.dead=false;p.inv=2.5;p.rel=0;p.mag=S.mag;combo=0;wave--;nextWave();revW=wave;banner='Vague '+wave;sub='Deuxième chance';bannerT=3;playMusic(mapI);ov.hidden=true;state='play';try{cv.focus()}catch(e){}}
 function pause(on){
  if(NET.on&&NET.started){if(on===false||!ov.hidden&&ov.querySelector('#c_res')){ov.hidden=true}else if(state==='play'&&ov.hidden)coopMenu();return}
  if(state==='play'&&on!==false){state='pause';setVol();ov.innerHTML=`<div class="card"><h2>Pause</h2><p>Les ombres attendent.</p><div class="lx"><button class="go" id="res">Reprendre</button><button class="ghost opset" style="min-height:44px">Paramètres</button><button class="ghost" id="rst" style="min-height:44px">Recommencer</button><button class="ghost" id="qt" style="min-height:44px">Quitter au menu</button></div></div>`;ov.hidden=false;ov.querySelector('#res').onclick=e=>{e.stopPropagation();pause(false)};ov.querySelector('#rst').onclick=e=>{e.stopPropagation();start()};ov.querySelector('#qt').onclick=e=>{e.stopPropagation();flushEarn();state='menu';en=[];bu=[];menu()}}
