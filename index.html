@@ -1300,6 +1300,8 @@ function renderShop(){
   <input type="number" id="admn" min="0" inputmode="numeric" placeholder="Montant"><button id="admset">Mettre ce montant</button>
   <button id="admall">Tout débloquer</button>
   <label><input type="checkbox" id="admgod" ${ADM.god?'checked':''}> Invincible</label>
+  ${(state==='play'||state==='pause'||state==='up')&&(!NET.on||NET.host)?'<button id="admskip">Passer la vague</button>':''}
+  ${!NET.on?'<input type="number" id="admw" min="1" max="30" inputmode="numeric" placeholder="Vague (1 à 30)"><button id="admgo">Aller à cette vague</button>':''}
   <button id="admrst">Tout remettre à zéro</button><button id="admoff">Quitter le mode admin</button></div>`:''}
  <div class="tabs">${[['armes','Armes'],['skins','Skins'],['lampes','Lampes']].map(([k,n])=>`<button class="tb${k===tab?' on':''}" data-t="${k}">${n}</button>`).join('')}</div>
  <p class="shp">Tu gagnes 2 jetons par créature, 12 par colosse, 25 par vague finie et 250 si tu vas jusqu'au bout. Connecte-toi pour garder tes jetons et tes achats sur ton compte.</p>
@@ -1318,6 +1320,8 @@ shop.addEventListener('click',e=>{
  if(e.target.closest('#admall')){adm('bm_admin_unlock',{});return}
  const rs=e.target.closest('#admrst');if(rs){if(rs.dataset.ok){adm('bm_admin_reset',{})}else{rs.dataset.ok=1;rs.textContent='Sûr ? Clique encore pour tout effacer'}return}
  if(e.target.closest('#admoff')){ADM.on=false;ADM.god=false;renderShop();return}
+ if(e.target.closest('#admskip')){if(!ADM.on)return;shop.hidden=true;if(state==='up'){choices=[];ov.hidden=true;nextWave();state='play';if(NET.on)send('wave',{w:wave})}else if(state==='pause'){state='play';ov.hidden=true;setVol()}if(state==='play'){cheat=true;en=[];bu=[];spawnLeft=0}return}
+ if(e.target.closest('#admgo')){if(!ADM.on||NET.on)return;const w=Math.max(1,Math.min(30,Math.floor(+shop.querySelector('#admw').value||0)));if(!w)return;shop.hidden=true;jump(w);return}
  const key=tab==='armes'?'w':tab==='skins'?'s':'l',L=tab==='armes'?WEAP:tab==='skins'?SKINS:LAMPS;
  const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;renderShop();return}
  if(e.target.closest('#shx')){closeShop();return}
