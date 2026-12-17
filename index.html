@@ -54,6 +54,7 @@ body:has(#shop:not([hidden])) .onl{display:none}
 .codef label{display:block;font-weight:700;margin-bottom:8px;color:var(--lamp)}
 .codef div{display:flex;gap:8px;flex-wrap:wrap}.codef input{flex:1;min-width:160px;min-height:44px;font-size:16px;background:#0e130d;color:var(--ink);border:1px solid #34402f;border-radius:6px;padding:0 12px;text-transform:uppercase;letter-spacing:.08em}
 .codef button{min-height:44px;padding:0 18px}.codef p{margin:8px 0 0;min-height:1.2em;font-size:14px}.codef .vide{color:var(--mute)}
+.admgive{flex-basis:100%;margin-top:6px;padding-top:10px;border-top:1px solid rgba(255,150,90,.25)}.admgive b{display:block;margin-bottom:6px;color:#ffb38a}.admgive div{display:flex;gap:8px;flex-wrap:wrap}.admgive input{min-height:40px;font-size:15px;background:#140c08;color:var(--ink);border:1px solid #6a3a24;border-radius:6px;padding:0 10px}.admgive #gv_p{flex:2;min-width:150px}.admgive #gv_n{flex:1;min-width:110px}.admgive p{margin:6px 0 0;min-height:1.2em;font-size:14px}
 #wrap::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(0,0,0,.85)}
 .hud{position:absolute;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2;pointer-events:none;font-weight:600;font-size:14px;text-shadow:0 1px 2px #000}
 .hl{left:12px}.hr{right:12px;align-items:flex-end}
@@ -1358,7 +1359,8 @@ function renderShop(){
   <label><input type="checkbox" id="admgod" ${ADM.god?'checked':''}> Invincible</label>
   ${(state==='play'||state==='pause'||state==='up')&&(!NET.on||NET.host)?'<button id="admskip">Passer la vague</button>':''}
   ${!NET.on?'<input type="number" id="admw" min="1" max="30" inputmode="numeric" placeholder="Vague (1 à 30)"><button id="admgo">Aller à cette vague</button>':''}
-  <button id="admrst">Tout remettre à zéro</button><button id="admoff">Quitter le mode admin</button></div>`:''}
+  <button id="admrst">Tout remettre à zéro</button><button id="admoff">Quitter le mode admin</button>
+  <div class="admgive"><b>Envoyer des jetons à un joueur</b><div><input id="gv_p" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Pseudo du joueur"><input id="gv_n" type="number" min="1" max="1000000" inputmode="numeric" placeholder="Montant"><button id="gv_go">Envoyer</button></div><p id="gv_m" role="status"></p></div></div>`:''}
  <div class="tabs">${[['armes','Armes'],['skins','Skins'],['lampes','Lampes']].map(([k,n])=>`<button class="tb${k===tab?' on':''}" data-t="${k}">${n}</button>`).join('')}</div>
  <p class="shp">Tu gagnes 2 jetons par créature, 12 par colosse, 25 par vague finie et 250 si tu vas jusqu'au bout. Connecte-toi pour garder tes jetons et tes achats sur ton compte.</p>
   <form id="codef" class="codef" novalidate><label for="codein">Code cadeau</label><div>${ACC.token?`<input id="codein" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Entre un code"><button type="submit" class="go">Valider</button>`:`<span class="vide">Connecte-toi pour utiliser un code.</span>`}</div><p id="codem" role="status"></p></form>
@@ -1388,6 +1390,12 @@ shop.addEventListener('click',e=>{
  if(e.target.closest('#admall')){adm('bm_admin_unlock',{});return}
  const rs=e.target.closest('#admrst');if(rs){if(rs.dataset.ok){adm('bm_admin_reset',{})}else{rs.dataset.ok=1;rs.textContent='Sûr ? Clique encore pour tout effacer'}return}
  if(e.target.closest('#admoff')){ADM.on=false;ADM.god=false;renderShop();return}
+ if(e.target.closest('#gv_go')){if(!ADM.on||!ACC.token)return;const ps=shop.querySelector('#gv_p').value.trim(),n=Math.floor(+shop.querySelector('#gv_n').value||0),m=shop.querySelector('#gv_m'),bt=e.target.closest('#gv_go');
+  if(!/^[A-Za-z0-9_-]{3,16}$/.test(ps)){m.textContent='Pseudo invalide.';m.style.color='#ff7a5a';return}
+  if(n<1||n>1000000){m.textContent='Montant entre 1 et 1 000 000.';m.style.color='#ff7a5a';return}
+  if(!bt.dataset.ok){bt.dataset.ok=1;bt.textContent='Confirmer : '+n+' à '+ps+' ?';return}
+  delete bt.dataset.ok;bt.disabled=true;bt.textContent='Envoi…';
+  rpc('bm_admin_give',{p_token:ACC.token,p_pseudo:ps,p_amount:n}).then(r=>{m.textContent=`${r.amount} jetons envoyés à ${r.pseudo} (il a maintenant ${r.tokens} jetons).`;m.style.color='#9fe0a5';shop.querySelector('#gv_n').value='';if(r.pseudo.toLowerCase()===String(ACC.pseudo).toLowerCase())SH.j=r.tokens+ACC.pend}).catch(err=>{m.textContent=err.code==='introuvable'?'Aucun joueur avec ce pseudo.':err.code==='interdit'?"Ce compte n'est pas administrateur.":err.code==='montant_invalide'?'Montant invalide.':'Connexion au serveur impossible, réessaie.';m.style.color='#ff7a5a'}).finally(()=>{bt.disabled=false;bt.textContent='Envoyer'});return}
  if(e.target.closest('#admskip')){if(!ADM.on)return;shop.hidden=true;if(state==='up'){choices=[];ov.hidden=true;nextWave();state='play';if(NET.on)send('wave',{w:wave})}else if(state==='pause'){state='play';ov.hidden=true;setVol()}if(state==='play'){cheat=true;en=[];bu=[];spawnLeft=0}return}
  if(e.target.closest('#admgo')){if(!ADM.on||NET.on)return;const w=Math.max(1,Math.min(30,Math.floor(+shop.querySelector('#admw').value||0)));if(!w)return;shop.hidden=true;jump(w);return}
  const key=tab==='armes'?'w':tab==='skins'?'s':'l',L=tab==='armes'?WEAP:tab==='skins'?SKINS:LAMPS;
