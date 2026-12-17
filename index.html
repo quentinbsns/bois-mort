@@ -48,7 +48,12 @@ body.fs #c{height:100%!important}
 .onl{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(8,12,8,.78);border:1px solid #2f3b2b;color:#cfd6c8;font:600 13px Barlow,system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(4px);white-space:nowrap}
 .onl[hidden]{display:none}.onl i{width:8px;height:8px;border-radius:50%;background:#5fd068;box-shadow:0 0 6px #5fd068;animation:onlp 2s ease-in-out infinite}.onl b{color:#fff;font-weight:800}.onl span{color:#9aa294;font-weight:500}
 @keyframes onlp{50%{opacity:.4}}
+body:has(#shop:not([hidden])) .onl{display:none}
 @media (max-width:560px){.onl span{display:none}.onl{padding:4px 10px;top:8px}}
+.codef{margin:12px 0 4px;padding:12px 14px;border:1px solid #3a4436;border-radius:8px;background:rgba(20,28,18,.6)}
+.codef label{display:block;font-weight:700;margin-bottom:8px;color:var(--lamp)}
+.codef div{display:flex;gap:8px;flex-wrap:wrap}.codef input{flex:1;min-width:160px;min-height:44px;font-size:16px;background:#0e130d;color:var(--ink);border:1px solid #34402f;border-radius:6px;padding:0 12px;text-transform:uppercase;letter-spacing:.08em}
+.codef button{min-height:44px;padding:0 18px}.codef p{margin:8px 0 0;min-height:1.2em;font-size:14px}.codef .vide{color:var(--mute)}
 #wrap::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(0,0,0,.85)}
 .hud{position:absolute;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2;pointer-events:none;font-weight:600;font-size:14px;text-shadow:0 1px 2px #000}
 .hl{left:12px}.hr{right:12px;align-items:flex-end}
@@ -1351,6 +1356,7 @@ function renderShop(){
   <button id="admrst">Tout remettre à zéro</button><button id="admoff">Quitter le mode admin</button></div>`:''}
  <div class="tabs">${[['armes','Armes'],['skins','Skins'],['lampes','Lampes']].map(([k,n])=>`<button class="tb${k===tab?' on':''}" data-t="${k}">${n}</button>`).join('')}</div>
  <p class="shp">Tu gagnes 2 jetons par créature, 12 par colosse, 25 par vague finie et 250 si tu vas jusqu'au bout. Connecte-toi pour garder tes jetons et tes achats sur ton compte.</p>
+  <form id="codef" class="codef" novalidate><label for="codein">Code cadeau</label><div>${ACC.token?`<input id="codein" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Entre un code"><button type="submit" class="go">Valider</button>`:`<span class="vide">Connecte-toi pour utiliser un code.</span>`}</div><p id="codem" role="status"></p></form>
  ${(tab==='armes'?WG.map((gn,gi)=>[gn,WEAP.filter(x=>x.g===gi)]):[[null,L]]).map(([gn,LL])=>`${gn?`<h3 class="wg">${gn}</h3>`:''}<div class="items">${LL.map(it=>{const own=SH.own.includes(it.id),eq=SH[key]===it.id;
   return `<div class="it${eq?' eq':''}"><canvas width="240" height="130" data-id="${it.id}"></canvas><b>${it.n}</b>${tab==='skins'?`<em class="rar" style="color:${RAR[it.rar][1]};border-color:${RAR[it.rar][1]}">${RAR[it.rar][0]}</em>`:''}${tab==='armes'?statBars(it):`<span>${it.d}</span>`}
   ${eq?'<button class="bt" disabled>Équipé</button>':own?`<button class="bt" data-eq="${it.id}">Équiper</button>`:`<button class="bt buy" data-buy="${it.id}" ${SH.j<it.price?'disabled':''}>Acheter · ${it.price} jetons</button>`}</div>`}).join('')}</div>`).join('')}</div>`;
@@ -1358,6 +1364,17 @@ function renderShop(){
 }
 function setAdmin(on){ADM.on=on;if(!on)ADM.god=false;try{localStorage.setItem('boismort-admin',on?'1':'0')}catch(e){}}
 shop.addEventListener('change',e=>{if(e.target.id==='admgod'){ADM.god=e.target.checked;if(ADM.god&&state!=='menu')cheat=true}});
+const CODEERR={code_invalide:"Ce code n'existe pas.",deja_utilise:'Tu as déjà utilisé ce code.',epuise:"Ce code n'est plus disponible.",expire:'Ce code a expiré.',trop_essais:'Trop d\'essais. Réessaie dans 10 minutes.'};
+shop.addEventListener('submit',async e=>{if(e.target.id!=='codef')return;e.preventDefault();if(!ACC.token)return;
+ const inp=shop.querySelector('#codein'),m=shop.querySelector('#codem'),bt=e.target.querySelector('button');const v=inp.value.trim().toUpperCase();
+ if(!v){m.textContent='Entre un code.';m.style.color='#ff7a5a';return}
+ bt.disabled=true;m.textContent='Vérification…';m.style.color='var(--mute)';
+ try{await flushEarn();const r=await rpc('bm_redeem',{p_token:ACC.token,p_code:v});
+  if(r&&r.error){m.textContent=CODEERR[r.error]||'Code refusé.';m.style.color='#ff7a5a';bt.disabled=false;return}
+  applyShop(r.profile);stats();const it=(r.items||[]).map(id=>{const x=[...WEAP,...SKINS,...LAMPS].find(z=>z.id===id);return x?x.n:id});
+  const parts=[];if(r.tokens)parts.push('+'+r.tokens+' jetons');if(it.length)parts.push('débloqué : '+it.join(', '));
+  SFX.buy();renderShop();const m2=shop.querySelector('#codem');if(m2){m2.textContent='Code validé ! '+(parts.join(' · ')||'Récompense ajoutée.');m2.style.color='#9fe0a5'}}
+ catch(err){m.textContent=CODEERR[err.code]||'Connexion au serveur impossible, réessaie.';m.style.color='#ff7a5a';bt.disabled=false}});
 function shopErr(err){const m=shop.querySelector('.shp');if(m){m.textContent=err&&err.code==='pas_assez'?'Pas assez de jetons.':err&&err.code==='interdit'?"Ce compte n'est pas administrateur.":'Connexion au serveur impossible, réessaie.';m.style.color='#ff7a5a'}else renderShop()}
 function adm(fn,args){if(!ACC.token)return;flushEarn().then(()=>rpc(fn,{p_token:ACC.token,...args})).then(pr=>{applyShop(pr);stats();if(p&&state!=='menu')p.mag=S.mag;renderShop()}).catch(shopErr)}
 shop.addEventListener('click',e=>{
