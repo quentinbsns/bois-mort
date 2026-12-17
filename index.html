@@ -45,6 +45,10 @@ body.fs{overflow:hidden}
 body.fs #wrap{position:fixed;inset:0;max-width:none;width:100vw;height:100vh;height:100dvh;margin:0;border:0;border-radius:0;z-index:50}
 body.fs #c{height:100%!important}
 #wrap:fullscreen{max-width:none;width:100%;height:100%;border:0;border-radius:0}
+.onl{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(8,12,8,.78);border:1px solid #2f3b2b;color:#cfd6c8;font:600 13px Barlow,system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(4px);white-space:nowrap}
+.onl[hidden]{display:none}.onl i{width:8px;height:8px;border-radius:50%;background:#5fd068;box-shadow:0 0 6px #5fd068;animation:onlp 2s ease-in-out infinite}.onl b{color:#fff;font-weight:800}.onl span{color:#9aa294;font-weight:500}
+@keyframes onlp{50%{opacity:.4}}
+@media (max-width:560px){.onl span{display:none}.onl{padding:4px 10px;top:8px}}
 #wrap::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(0,0,0,.85)}
 .hud{position:absolute;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2;pointer-events:none;font-weight:600;font-size:14px;text-shadow:0 1px 2px #000}
 .hl{left:12px}.hr{right:12px;align-items:flex-end}
@@ -133,7 +137,7 @@ body.fs #c{height:100%!important}
 .btns{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 #pz{background:rgba(0,0,0,.5);color:var(--ink);border:1px solid #3a4436;border-radius:6px;min-width:44px;min-height:44px}
 </style>
-<div id="wrap">
+<div id="wrap"><div id="onl" class="onl" hidden aria-live="polite" title="Joueurs en ligne"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="6" cy="5" r="2.6" fill="currentColor"/><path d="M1.2 13.5c0-2.8 2.2-4.6 4.8-4.6s4.8 1.8 4.8 4.6z" fill="currentColor"/><circle cx="11.6" cy="5.6" r="2.1" fill="currentColor" opacity=".6"/><path d="M10 9.2c2.6-.3 4.8 1.4 4.8 4.3h-3" fill="currentColor" opacity=".6"/></svg><i></i><b>–</b><span>en ligne</span></div>
   <canvas id="c"></canvas>
   <div class="hud hl"><div class="bar"><i id="hp"></i></div><div id="ammo">12 / 12</div><div id="dsh" style="color:var(--mute);font-size:13px"></div><div id="cmb" class="big" style="font-size:22px;color:#ff7a3a"></div></div>
   <div class="hud hr"><div class="big" id="wv">Vague 1</div><div id="lieu">Le bunker</div><div id="sc">Score 0</div><div id="bs" style="color:var(--mute)">Record 0</div><div id="jt" style="color:var(--lamp)">0 jetons</div></div>
@@ -1215,6 +1219,10 @@ async function doAuth(){const reg=authTab==='reg',ps=ov.querySelector('#au_p').v
  catch(e){er.textContent=AUTHERR[e.code]||'Impossible de joindre le serveur. Vérifie ta connexion.';bt.disabled=false;bt.textContent=reg?'Créer mon compte':'Se connecter'}}
 async function logout(){if(NET.on){send('bye');netReset()}clearInterval(FR.tm);FR.data=null;FR.inc=0;const t=ACC.token;ACC.token=null;ACC.pseudo=null;ACC.pend=0;try{localStorage.removeItem('bm-token')}catch(e){}if(t)rpc('bm_logout',{p_token:t}).catch(()=>{});
  SH={j:0,own:['pistolet','classique','blanche'],w:'pistolet',s:'classique',l:'blanche'};ADM.on=false;ADM.god=false;BEST={};ST={games:0,wins:0,kills:0,colosses:0,bestWave:0,bestCombo:0,time:0};loadBest();stats();authScreen()}
+const ONL={id:(()=>{try{let v=sessionStorage.getItem('bm-onl');if(!v){v=Math.random().toString(36).slice(2,12).replace(/[^a-z0-9]/g,'')+'x';sessionStorage.setItem('bm-onl',v)}return v}catch(e){return Math.random().toString(36).slice(2,12)+'x'}})()};
+async function onlPing(){if(document.hidden&&ONL.n!=null)return;try{const n=await rpc('bm_ping',{p_id:ONL.id});if(typeof n==='number'){ONL.n=Math.max(1,n);const el=document.getElementById('onl');el.querySelector('b').textContent=ONL.n;el.querySelector('span').textContent=ONL.n>1?'joueurs en ligne':'joueur en ligne';el.hidden=false}}catch(e){}}
+onlPing();setInterval(onlPing,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)onlPing()});
+addEventListener('pagehide',()=>{try{fetch(API.url+'/rest/v1/rpc/bm_leave',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:API.key,Authorization:'Bearer '+API.key},body:JSON.stringify({p_id:ONL.id})})}catch(e){}});
 const DAY=864e5;function touchSeen(){if(ACC.token)try{localStorage.setItem('bm-last',Date.now())}catch(e){}}
 setInterval(touchSeen,60000);addEventListener('pagehide',touchSeen);
 async function boot(){let expMsg='';try{const l=+localStorage.getItem('bm-last')||0;if(ACC.token&&l&&Date.now()-l>DAY){ACC.token=null;localStorage.removeItem('bm-token');expMsg='Tu as été déconnecté car le jeu n\'a pas été ouvert depuis plus de 24 h. Reconnecte-toi.'}}catch(e){}
