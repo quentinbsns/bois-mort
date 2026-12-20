@@ -49,12 +49,22 @@ body.fs #c{height:100%!important}
 .onl[hidden]{display:none}.onl i{width:8px;height:8px;border-radius:50%;background:#5fd068;box-shadow:0 0 6px #5fd068;animation:onlp 2s ease-in-out infinite}.onl b{color:#fff;font-weight:800}.onl span{color:#9aa294;font-weight:500}
 @keyframes onlp{50%{opacity:.4}}
 body:has(#shop:not([hidden])) .onl{display:none}
+body:has(#ov:not([hidden])) .onl{top:auto;bottom:14px}
 @media (max-width:560px){.onl span{display:none}.onl{padding:4px 10px;top:8px}}
 .codef{margin:12px 0 4px;padding:12px 14px;border:1px solid #3a4436;border-radius:8px;background:rgba(20,28,18,.6)}
 .codef label{display:block;font-weight:700;margin-bottom:8px;color:var(--lamp)}
 .codef div{display:flex;gap:8px;flex-wrap:wrap}.codef input{flex:1;min-width:160px;min-height:44px;font-size:16px;background:#0e130d;color:var(--ink);border:1px solid #34402f;border-radius:6px;padding:0 12px;text-transform:uppercase;letter-spacing:.08em}
 .codef button{min-height:44px;padding:0 18px}.codef p{margin:8px 0 0;min-height:1.2em;font-size:14px}.codef .vide{color:var(--mute)}
 .admgive{flex-basis:100%;margin-top:6px;padding-top:10px;border-top:1px solid rgba(255,150,90,.25)}.admgive b{display:block;margin-bottom:6px;color:#ffb38a}.admgive div{display:flex;gap:8px;flex-wrap:wrap}.admgive input{min-height:40px;font-size:15px;background:#140c08;color:var(--ink);border:1px solid #6a3a24;border-radius:6px;padding:0 10px}.admgive #gv_p{flex:2;min-width:150px}.admgive #gv_n{flex:1;min-width:110px}.admgive p{margin:6px 0 0;min-height:1.2em;font-size:14px}
+.bp{max-width:760px;margin:0 auto;text-align:left}
+.bp .bph{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:6px}.bp .bph b{font-size:18px;color:var(--lamp)}.bp .bph span{color:var(--mute);font-size:13px}
+.bp .bpbar{height:14px;border-radius:7px;background:rgba(0,0,0,.55);border:1px solid #3a4436;overflow:hidden}.bp .bpbar i{display:block;height:100%;background:linear-gradient(90deg,#ff9a3a,#ffd27a);box-shadow:0 0 10px rgba(255,180,70,.6)}
+.bp .bpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:14px;max-height:46vh;overflow:auto;padding:2px}
+.bp .tr{position:relative;border:1px solid #2f3b2b;border-radius:8px;padding:8px 8px 10px;background:rgba(14,19,13,.85);text-align:center;display:flex;flex-direction:column;gap:5px;min-height:118px}
+.bp .tr .n{font:800 12px Barlow,sans-serif;color:var(--mute);letter-spacing:.06em}.bp .tr .rw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:15px}
+.bp .tr .rw small{font-weight:500;font-size:11px;color:var(--mute)}.bp .tr.big{border-color:#ffb347;background:linear-gradient(160deg,rgba(255,170,60,.16),rgba(14,19,13,.9))}
+.bp .tr.lock{opacity:.5}.bp .tr.ok{border-color:#5fd068;box-shadow:0 0 10px rgba(95,208,104,.35)}.bp .tr.done{opacity:.7}.bp .tr.done .rw{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.3)}
+.bp .tr button{min-height:32px;padding:0 8px;font-size:13px}.bp .tr em{font-style:normal;font-size:12px;color:#9fe0a5}.bp .tr .lk{font-size:12px;color:var(--mute)}
 #wrap::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(0,0,0,.85)}
 .hud{position:absolute;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2;pointer-events:none;font-weight:600;font-size:14px;text-shadow:0 1px 2px #000}
 .hl{left:12px}.hr{right:12px;align-items:flex-end}
@@ -1082,10 +1092,10 @@ async function rpc(fn,args){
 }
 const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function applyShop(pr){if(!pr)return;SH={j:pr.tokens+ACC.pend,own:pr.owned,w:pr.w,s:pr.s,l:pr.l};ADM.on=!!pr.is_admin}
-function applyProfile(pr){if(!pr)return;ACC.pseudo=pr.pseudo;setTimeout(frStart,0);applyShop(pr);if(pr.stats)ST={...ST,...pr.stats};if(pr.settings&&Object.keys(pr.settings).length)SET={...SET,...pr.settings};BEST=pr.best||{};loadBest();stats();setVol()}
+function applyProfile(pr){if(!pr)return;ACC.pseudo=pr.pseudo;setTimeout(frStart,0);setTimeout(passRefresh,0);applyShop(pr);if(pr.stats)ST={...ST,...pr.stats};if(pr.settings&&Object.keys(pr.settings).length)SET={...SET,...pr.settings};BEST=pr.best||{};loadBest();stats();setVol()}
 let saveTm=0;
 function saveCloud(now){if(!ACC.token)return;clearTimeout(saveTm);const go=()=>rpc('bm_save',{p_token:ACC.token,p_stats:ST,p_best:BEST,p_settings:SET}).catch(()=>{});if(now)go();else saveTm=setTimeout(go,1500)}
-async function flushEarn(){if(!ACC.token||ACC.pend<=0||ACC.busy)return;ACC.busy=true;try{while(ACC.pend>0){const a=Math.min(300,ACC.pend);ACC.pend-=a;const bal=await rpc('bm_earn',{p_token:ACC.token,p_amount:a});if(typeof bal==='number')SH.j=bal+ACC.pend}}catch(e){}ACC.busy=false}
+async function flushEarn(){if(!ACC.token||ACC.pend<=0||ACC.busy)return;ACC.busy=true;try{while(ACC.pend>0){const a=Math.min(300,ACC.pend);ACC.pend-=a;const bal=await rpc('bm_earn',{p_token:ACC.token,p_amount:a});if(typeof bal==='number')SH.j=bal+ACC.pend}}catch(e){}ACC.busy=false;passRefresh()}
 let authTab='login';
 function authScreen(msg){state='menu';ov.className='';const reg=authTab==='reg';
  ov.innerHTML=`<div class="card"><h2>Survive 30</h2><p>Connecte-toi pour garder tes jetons, tes achats et tes records, et les retrouver sur n'importe quel appareil.</p>
@@ -1219,6 +1229,26 @@ function frScreen(msg,isErr){const d=FR.data||{friends:[],incoming:[],outgoing:[
  </div><button class="ghost" id="fr_back" style="margin-top:18px;min-height:44px">Retour</button></div>`;
  ov.hidden=false;const i=ov.querySelector('#fr_p');if(i&&typed&&!msg)i.value=typed}
 async function frAct(fn,args,okMsg){try{FR.data=await rpc(fn,{p_token:ACC.token,...args});FR.inc=FR.data.incoming.length;frScreen(okMsg)}catch(e){frScreen(FRERR[e.code]||'Connexion au serveur impossible, réessaie.',true)}}
+const PASS={data:null,claimable:0};
+function passCount(d){if(!d||!d.season)return 0;const lv=Math.floor(d.xp/d.xp_per_tier);return d.tiers.filter(t=>t.tier<=lv&&!d.claimed.includes(t.tier)).length}
+async function passRefresh(){if(!ACC.token)return;try{PASS.data=await rpc('bm_pass',{p_token:ACC.token});PASS.claimable=passCount(PASS.data);const b=ov.querySelector('#bpb');if(b)b.innerHTML='Passe de combat'+(PASS.claimable?` <b style="color:#ff7a5a">(${PASS.claimable})</b>`:'');if(ov.querySelector('#bpv'))passScreen()}catch(e){}}
+function passItemName(id){const x=[...WEAP,...SKINS,...LAMPS].find(z=>z.id===id);return x?x.n:id}
+function passScreen(msg,isErr){const d=PASS.data;state='menu';
+ if(!d){ov.innerHTML=`<div class="card" id="bpv"><h2>Passe de combat</h2><p>Chargement…</p></div>`;ov.hidden=false;passRefresh();return}
+ if(!d.season){ov.innerHTML=`<div class="card" id="bpv"><h2>Passe de combat</h2><p>Aucune saison en cours pour le moment.</p><button class="ghost" id="fr_back" style="min-height:44px">Retour</button></div>`;ov.hidden=false;return}
+ const per=d.xp_per_tier,max=d.tiers.length,lv=Math.min(max,Math.floor(d.xp/per)),into=lv>=max?per:d.xp-lv*per,claim=passCount(d);
+ const ends=d.ends_at?new Date(d.ends_at).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):null;
+ ov.innerHTML=`<div class="card" id="bpv"><h2>Passe de combat</h2><div class="bp">
+ <div class="bph"><b>${escH(d.name)}</b><span>${ends?'Fin le '+ends+' · ':''}1 jeton gagné en jouant = 1 XP</span></div>
+ <div class="bph"><span style="color:var(--ink);font-weight:700">Palier ${lv} / ${max}</span><span>${lv>=max?'Passe terminé !':`${into} / ${per} XP vers le palier ${lv+1}`}</span></div>
+ <div class="bpbar"><i style="width:${(lv>=max?100:100*into/per).toFixed(1)}%"></i></div>
+ <p role="status" style="min-height:1.3em;margin:8px 0 0;font-size:14px;color:${isErr?'#ff7a5a':'#9fe0a5'}">${msg?escH(msg):''}</p>
+ <div class="bpgrid">${d.tiers.map(t=>{const got=d.claimed.includes(t.tier),ok=!got&&t.tier<=lv,big=t.item||t.tokens>=1500;
+  return `<div class="tr${big?' big':''}${got?' done':ok?' ok':t.tier>lv?' lock':''}"><span class="n">PALIER ${t.tier}</span><div class="rw">${t.tokens?`<span>${t.tokens.toLocaleString('fr-FR')}</span><small>jetons</small>`:''}${t.item?`<span style="color:#ffd27a">${escH(passItemName(t.item))}</span><small>objet</small>`:''}</div>${got?'<em>✓ Récupéré</em>':ok?`<button class="go" data-claim="${t.tier}">Récupérer</button>`:'<span class="lk">🔒 '+(t.tier*per).toLocaleString('fr-FR')+' XP</span>'}</div>`}).join('')}</div>
+ </div><div style="margin-top:16px">${claim>1?`<button class="go" id="bp_all">Tout récupérer (${claim})</button> `:''}<button class="ghost" id="fr_back" style="min-height:44px">Retour</button></div></div>`;ov.hidden=false;
+ const nx=ov.querySelector('.tr.ok')||ov.querySelector('.tr.lock');if(nx)nx.scrollIntoView({block:'nearest'})}
+async function passClaim(tiers){let got=0,item=[],last=null;for(const t of tiers){try{const r=await rpc('bm_pass_claim',{p_token:ACC.token,p_tier:t});got+=r.tokens||0;if(r.item)item.push(passItemName(r.item));last=r}catch(e){if(e.code!=='deja_recupere'){passScreen(e.code==='pas_debloque'?'Ce palier n\'est pas encore débloqué.':'Connexion au serveur impossible, réessaie.',true);break}}}
+ if(last){applyShop(last.profile);PASS.data=last.pass;PASS.claimable=passCount(PASS.data);SFX.buy();const parts=[];if(got)parts.push('+'+got.toLocaleString('fr-FR')+' jetons');if(item.length)parts.push('débloqué : '+item.join(', '));passScreen('Récompense récupérée ! '+parts.join(' · '))}}
 const AUTHERR={pseudo_invalide:'Pseudo : 3 à 16 caractères, lettres, chiffres, _ ou -.',mdp_invalide:'Mot de passe : au moins 6 caractères.',pseudo_pris:'Ce pseudo est déjà pris.',identifiants:'Pseudo ou mot de passe incorrect.',bloque:"Trop d'essais. Réessaie dans 2 minutes."};
 async function doAuth(){const reg=authTab==='reg',ps=ov.querySelector('#au_p').value.trim(),pw=ov.querySelector('#au_m').value,er=ov.querySelector('#au_e'),bt=ov.querySelector('#au_go');
  if(!/^[A-Za-z0-9_-]{3,16}$/.test(ps)){er.textContent=AUTHERR.pseudo_invalide;return}
@@ -1229,7 +1259,7 @@ async function doAuth(){const reg=authTab==='reg',ps=ov.querySelector('#au_p').v
   if(r&&r.error){er.textContent=AUTHERR[r.error]||'Erreur, réessaie.';bt.disabled=false;bt.textContent=reg?'Créer mon compte':'Se connecter';return}
   ACC.token=r.token;try{localStorage.setItem('bm-token',r.token)}catch(e){}touchSeen();applyProfile(r.profile);menu()}
  catch(e){er.textContent=AUTHERR[e.code]||'Impossible de joindre le serveur. Vérifie ta connexion.';bt.disabled=false;bt.textContent=reg?'Créer mon compte':'Se connecter'}}
-async function logout(){if(NET.on){send('bye');netReset()}clearInterval(FR.tm);FR.data=null;FR.inc=0;const t=ACC.token;ACC.token=null;ACC.pseudo=null;ACC.pend=0;try{localStorage.removeItem('bm-token')}catch(e){}if(t)rpc('bm_logout',{p_token:t}).catch(()=>{});
+async function logout(){PASS.data=null;PASS.claimable=0;if(NET.on){send('bye');netReset()}clearInterval(FR.tm);FR.data=null;FR.inc=0;const t=ACC.token;ACC.token=null;ACC.pseudo=null;ACC.pend=0;try{localStorage.removeItem('bm-token')}catch(e){}if(t)rpc('bm_logout',{p_token:t}).catch(()=>{});
  SH={j:0,own:['pistolet','classique','blanche'],w:'pistolet',s:'classique',l:'blanche'};ADM.on=false;ADM.god=false;BEST={};ST={games:0,wins:0,kills:0,colosses:0,bestWave:0,bestCombo:0,time:0};loadBest();stats();authScreen()}
 const ONL={id:(()=>{try{let v=sessionStorage.getItem('bm-onl');if(!v){v=Math.random().toString(36).slice(2,12).replace(/[^a-z0-9]/g,'')+'x';sessionStorage.setItem('bm-onl',v)}return v}catch(e){return Math.random().toString(36).slice(2,12)+'x'}})()};
 async function onlPing(){if(document.hidden&&ONL.n!=null)return;try{const n=await rpc('bm_ping',{p_id:ONL.id});if(typeof n==='number'){ONL.n=Math.max(1,n);const el=document.getElementById('onl');el.querySelector('b').textContent=ONL.n;el.querySelector('span').textContent=ONL.n>1?'joueurs en ligne':'joueur en ligne';el.hidden=false}}catch(e){}}
@@ -1443,6 +1473,9 @@ ov.addEventListener('click',e=>{
  if(e.target.closest('#tologin')){authTab='login';authScreen();return}
  if(e.target.closest('#amis')){frScreen();frPoll();return}
  if(e.target.closest('#grp')){grpScreen();return}
+ if(e.target.closest('#bpb')){passScreen();passRefresh();return}
+ const cl=e.target.closest('[data-claim]');if(cl){cl.disabled=true;cl.textContent='…';passClaim([+cl.dataset.claim]);return}
+ if(e.target.closest('#bp_all')){const d=PASS.data,lv=Math.floor(d.xp/d.xp_per_tier);e.target.closest('#bp_all').disabled=true;passClaim(d.tiers.filter(t=>t.tier<=lv&&!d.claimed.includes(t.tier)).map(t=>t.tier));return}
  if(e.target.closest('#revive')){revive();return}
  if(e.target.closest('#g_new')){netCreate();return}
  if(e.target.closest('#g_go')){netStartGame();return}
@@ -1463,10 +1496,10 @@ ov.addEventListener('click',e=>{
  const jt=e.target.closest('.jkt');if(jt){au();JK.i=+jt.dataset.i;MUS.i=-3;playMusic(JK.i);juke();return}
  const jm=e.target.closest('.jkm');if(jm){JK.tense=jm.dataset.m==='1';juke();return}
  if(e.target.closest('#jks')){JK.i=-1;stopMusic(.4);juke();return}
- if(e.target.closest('#jkr')){JK.on=false;JK.i=-1;menu();return}const lz=e.target.closest('.lieu');if(lz){jump(+lz.dataset.w);return}if(e.target.closest('#vf')){jump(MAPS.length*5);skip();return}const b=e.target.closest('.up');if(b)pick(+b.dataset.i);if(e.target.closest('.go')&&!e.target.closest('#authf')&&!e.target.closest('.fr')&&!e.target.closest('#lob')&&!e.target.closest('#invb')&&!e.target.closest('[id^=g_]')&&!e.target.closest('[id^=c_]')){if(NET.on)return;start()}});
+ if(e.target.closest('#jkr')){JK.on=false;JK.i=-1;menu();return}const lz=e.target.closest('.lieu');if(lz){jump(+lz.dataset.w);return}if(e.target.closest('#vf')){jump(MAPS.length*5);skip();return}const b=e.target.closest('.up');if(b)pick(+b.dataset.i);if(e.target.closest('.go')&&!e.target.closest('#authf')&&!e.target.closest('.fr')&&!e.target.closest('#lob')&&!e.target.closest('#bpv')&&!e.target.closest('#invb')&&!e.target.closest('[id^=g_]')&&!e.target.closest('[id^=c_]')){if(NET.on)return;start()}});
 
 function menu(){if(AU.ctx)playMusic(MENU_I);else stopMusic();
- ov.innerHTML=`<div class="card"><h2>Survive 30</h2><div id="invb">${invHtml()}</div>${ACC.token?`<p style="font-size:14px;color:var(--mute);margin:4px 0">Connecté : <b style="color:var(--ink)">${escH(ACC.pseudo)}</b>${ADM.on?' · admin':''} <button class="ghost" id="logout" style="min-height:34px;padding:0 12px;font-size:13px;margin-left:8px">Se déconnecter</button></p>`:`<p style="font-size:14px;color:var(--mute);margin:4px 0">Mode invité, rien n'est sauvegardé · <button class="lnk" id="tologin">Se connecter</button></p>`}<p style="color:var(--lamp);margin-bottom:-4px">Difficulté : ${DIFF[SET.diff].n}</p><p>Six lieux de tournage, six cauchemars : un bunker, un hippodrome envahi de zombies, une maison hantée, les backrooms, le camp d'une secte et une île où un avion s'est écrasé. Garde ta lampe braquée sur ce qui rôde et tiens jusqu'au bout.</p><button class="go">Descendre dans le bunker</button> <button class="ghost opset" style="min-height:44px">Paramètres</button> <button class="ghost" id="stb" style="min-height:44px">Statistiques</button> <button class="ghost" id="jk" style="min-height:44px">Musiques</button>${ACC.token?`<button class="ghost" id="grp" style="min-height:44px">Jouer en groupe</button> <button class="ghost" id="amis" style="min-height:44px">Amis${FR.inc?` <b style="color:#ff7a5a">(${FR.inc})</b>`:''}</button>`:''} <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button></div>`;ov.hidden=false;
+ ov.innerHTML=`<div class="card"><h2>Survive 30</h2><div id="invb">${invHtml()}</div>${ACC.token?`<p style="font-size:14px;color:var(--mute);margin:4px 0">Connecté : <b style="color:var(--ink)">${escH(ACC.pseudo)}</b>${ADM.on?' · admin':''} <button class="ghost" id="logout" style="min-height:34px;padding:0 12px;font-size:13px;margin-left:8px">Se déconnecter</button></p>`:`<p style="font-size:14px;color:var(--mute);margin:4px 0">Mode invité, rien n'est sauvegardé · <button class="lnk" id="tologin">Se connecter</button></p>`}<p style="color:var(--lamp);margin-bottom:-4px">Difficulté : ${DIFF[SET.diff].n}</p><p>Six lieux de tournage, six cauchemars : un bunker, un hippodrome envahi de zombies, une maison hantée, les backrooms, le camp d'une secte et une île où un avion s'est écrasé. Garde ta lampe braquée sur ce qui rôde et tiens jusqu'au bout.</p><button class="go">Descendre dans le bunker</button> <button class="ghost opset" style="min-height:44px">Paramètres</button> <button class="ghost" id="stb" style="min-height:44px">Statistiques</button> <button class="ghost" id="jk" style="min-height:44px">Musiques</button>${ACC.token?`<button class="ghost" id="bpb" style="min-height:44px;border-color:#ffb347;color:#ffd27a">Passe de combat${PASS.claimable?` <b style="color:#ff7a5a">(${PASS.claimable})</b>`:''}</button> <button class="ghost" id="grp" style="min-height:44px">Jouer en groupe</button> <button class="ghost" id="amis" style="min-height:44px">Amis${FR.inc?` <b style="color:#ff7a5a">(${FR.inc})</b>`:''}</button>`:''} <button class="ghost openshop" style="min-height:44px">Boutique · ${SH.j} jetons</button></div>`;ov.hidden=false;
 }
 function start(){setEl.hidden=true;JK.on=false;JK.i=-1;ov.className='';shop.hidden=true;reset();ov.hidden=true;state='play';try{cv.focus()}catch(e){}}
 function gameOver(){
