@@ -57,9 +57,10 @@ body:has(#bpv) .onl{display:none}
 .codef div{display:flex;gap:8px;flex-wrap:wrap}.codef input{flex:1;min-width:160px;min-height:44px;font-size:16px;background:#0e130d;color:var(--ink);border:1px solid #34402f;border-radius:6px;padding:0 12px;text-transform:uppercase;letter-spacing:.08em}
 .codef button{min-height:44px;padding:0 18px}.codef p{margin:8px 0 0;min-height:1.2em;font-size:14px}.codef .vide{color:var(--mute)}
 .admgive{flex-basis:100%;margin-top:6px;padding-top:10px;border-top:1px solid rgba(255,150,90,.25)}.admgive b{display:block;margin-bottom:6px;color:#ffb38a}.admgive div{display:flex;gap:8px;flex-wrap:wrap}.admgive input{min-height:40px;font-size:15px;background:#140c08;color:var(--ink);border:1px solid #6a3a24;border-radius:6px;padding:0 10px}.admgive #gv_p{flex:2;min-width:150px}.admgive #gv_n{flex:1;min-width:110px}.admgive p{margin:6px 0 0;min-height:1.2em;font-size:14px}
-.bpcard{max-width:860px!important;width:min(860px,94vw)}
+.bpcard{max-width:860px!important;width:min(860px,94vw);max-height:calc(100% - 20px);overflow-y:auto;overscroll-behavior:contain}
+#ov:has(.bpcard){align-items:flex-start;padding-top:10px;padding-bottom:10px}
 .bp{max-width:820px;margin:0 auto;text-align:left}
-.bptop{display:flex;gap:14px;align-items:center}.bptop h2{margin:0;font-size:clamp(28px,5vw,44px)}.bpinfo{flex:1;min-width:0}
+.bptop{display:flex;gap:14px;align-items:center}.bptop h2{margin:0;font-size:clamp(26px,4.2vw,38px)}.bpinfo{flex:1;min-width:0}
 .lvb{flex:none;width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#ffe08a,#c9782a 60%,#5a2a0a);border:3px solid #ffd27a;box-shadow:0 0 18px rgba(255,170,60,.55);color:#2a1404}
 .lvb small{font:800 9px Barlow,sans-serif;letter-spacing:.12em}.lvb b{font:900 32px 'Big Shoulders Stencil Display',Impact,sans-serif;line-height:1}
 .bp .bpbar{position:relative;height:20px}.bp .bpbar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 12px Barlow,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
@@ -67,9 +68,15 @@ body:has(#bpv) .onl{display:none}
 .bptabs{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}.bptabs button{flex:1;min-height:42px;background:rgba(0,0,0,.4);border:1px solid #3a4436;color:var(--ink);border-radius:8px;font-weight:700}.bptabs button.on{background:linear-gradient(#ffb347,#e08a2a);color:#1a0e04;border-color:#ffd27a}.bptabs b{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#e0473a;color:#fff;font-size:12px;margin-left:4px}
 .bpadm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border:1px dashed rgba(255,150,90,.5);border-radius:8px;background:rgba(60,20,10,.35)}.bpadm b{color:#ffb38a;font-size:13px}.bpadm button{min-height:34px;padding:0 12px;font-size:13px;background:#2a140c;color:#ffd2b0;border:1px solid #6a3a24;border-radius:6px}
 .bpmsg{min-height:1.3em;margin:6px 0;font-size:14px;text-align:center}
+.trh{margin:6px 0 2px;font:800 13px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.premh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px;padding:10px 14px;border-radius:10px;border:1px solid #c9a227;background:linear-gradient(100deg,rgba(255,200,60,.22),rgba(120,60,10,.25) 60%,rgba(14,19,13,.6))}
+.premh>div:first-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.premh b{font:900 20px Barlow,sans-serif;color:#ffd24a;letter-spacing:.04em;text-transform:uppercase}.premh small{color:#e8d6a8;font-size:12px;flex-basis:100%}
+.pbuy{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.pbuy button{min-height:42px;background:linear-gradient(#ffe07a,#e0a020);color:#2a1604;border-color:#fff0b0}.pbuy small{color:#ffb38a;font-size:12px}.pown{font-weight:800;color:#ffd24a}
+.bp .tr.prem{border-color:#7a5a1a;background:linear-gradient(170deg,rgba(255,200,60,.14),rgba(14,19,13,.92))}.bp .tr.prem .n{background:linear-gradient(#ffd24a,#c9782a);color:#2a1604}.bp .tr.prem.ok{border-color:#ffd24a;box-shadow:0 0 12px rgba(255,210,74,.45)}
+.ptrack.locked .tr{filter:saturate(.55) brightness(.8)}.ptrack .lk{display:flex;align-items:center;justify-content:center;gap:4px}
 .track{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity}.track .tr{flex:0 0 128px;scroll-snap-align:center}
 .bp .tr .n{position:absolute;top:-1px;left:-1px;min-width:26px;height:22px;padding:0 6px;border-radius:8px 0 8px 0;background:#2f3b2b;color:#fff;font:800 12px Barlow,sans-serif;display:flex;align-items:center;justify-content:center}
-.bp .tr{padding-top:26px;min-height:190px}.bp .tr.cur{border-color:#ffb347;box-shadow:0 0 0 2px rgba(255,179,71,.35)}.bp .tr.big .n{background:#c9782a}
+.bp .tr{padding-top:26px;min-height:172px}.bp .tr.cur{border-color:#ffb347;box-shadow:0 0 0 2px rgba(255,179,71,.35)}.bp .tr.big .n{background:#c9782a}
 .bp .rws{flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center}.rwi{display:flex;flex-direction:column;align-items:center;gap:1px}.rwi b{font-size:14px}.rwi small{font-size:11px;color:var(--mute)}
 .dfs{display:flex;flex-direction:column;gap:10px}.df{border:1px solid #2f3b2b;border-radius:10px;padding:12px 14px;background:rgba(14,19,13,.85)}.df.ok{border-color:#5fd068;box-shadow:0 0 10px rgba(95,208,104,.3)}.df.done{opacity:.6}
 .dft{display:flex;justify-content:space-between;gap:10px}.dft span{color:#ffd27a;font-weight:800;white-space:nowrap}.dfb{height:10px;border-radius:5px;background:rgba(0,0,0,.5);margin:8px 0 6px;overflow:hidden}.dfb i{display:block;height:100%;background:linear-gradient(90deg,#5fd068,#b8ff7a)}
@@ -1300,9 +1307,11 @@ async function frAct(fn,args,okMsg){try{FR.data=await rpc(fn,{p_token:ACC.token,
 const PASS={data:null,claimable:0,daily:null,tab:'rw',lv:null,anim:0};
 function passLv(d){return d&&d.season?Math.min(d.tiers.length,Math.floor(d.xp/d.xp_per_tier)):0}
 function passCount(d){if(!d||!d.season)return 0;const lv=passLv(d);return d.tiers.filter(t=>t.tier<=lv&&!d.claimed.includes(t.tier)).length}
+function premLv(d){const P=d&&d.prem;return P?Math.min(P.tiers.length,Math.floor(d.xp/P.xp_per_tier)):0}
+function premCount(d){const P=d&&d.prem;if(!P||!P.owned)return 0;const lv=premLv(d);return P.tiers.filter(t=>t.tier<=lv&&!P.claimed.includes(t.tier)).length}
 function dailyCount(dd){return dd&&dd.defis?dd.defis.filter(f=>f.progress>=f.goal&&!f.claimed).length:0}
 function packCount(d){return d&&d.packs?(d.packs.s||0)+(d.packs.w||0):0}
-function passBadge(){return PASS.claimable+dailyCount(PASS.daily)+packCount(PASS.data)}
+function passBadge(){return PASS.claimable+premCount(PASS.data)+dailyCount(PASS.daily)+packCount(PASS.data)}
 function passBtn(){const b=ov.querySelector('#bpb');if(b){const n=passBadge();b.innerHTML='Passe de combat'+(n?` <b style="color:#ff7a5a">(${n})</b>`:'')}}
 async function passRefresh(){if(!ACC.token)return;try{const[d,dd]=await Promise.all([rpc('bm_pass',{p_token:ACC.token}),rpc('bm_daily',{p_token:ACC.token})]);
  const nl=passLv(d);if(PASS.lv!=null&&nl>PASS.lv&&(state==='play'||state==='up')){banner='Passe de combat';sub='Palier '+nl+' atteint !';bannerT=3.5;SFX.buy()}PASS.lv=nl;
@@ -1335,12 +1344,17 @@ function packSVG(k,sz){const u='p'+(++ICN);
 <g transform="translate(40 44)"><circle r="12" fill="#1a1f0e" opacity=".55"/><circle r="9.5" fill="none" stroke="#ffb347" stroke-width="2"/><path d="M0-13v7M0 6v7M-13 0h7M6 0h7" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round"/><circle r="2.2" fill="#ffb347"/></g>
 <rect x="24" y="58" width="32" height="7" rx="1" fill="#ffb347"/><text x="40" y="63.8" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="6.5" fill="#2a1a08" letter-spacing="1">ARMES</text></svg>`}
 const COIN=coinSVG(34),PKI=k=>packSVG(k,40);
+const CROWN=sz=>`<svg viewBox="0 0 24 20" width="${sz}" height="${sz*.83}" aria-hidden="true"><path d="M2 6l5 4 5-8 5 8 5-4-2 12H4z" fill="#ffd24a" stroke="#8a5310" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="2.2" r="1.6" fill="#fff3b0"/><circle cx="2" cy="6" r="1.4" fill="#fff3b0"/><circle cx="22" cy="6" r="1.4" fill="#fff3b0"/><rect x="4" y="15" width="16" height="3" fill="#c9782a"/></svg>`;
 function passScreen(msg,isErr){const d=PASS.data;state='menu';
  if(!d){ov.innerHTML=`<div class="card" id="bpv"><h2>Passe de combat</h2><p>Chargement…</p></div>`;ov.hidden=false;passRefresh();return}
  const pk=d.packs||{s:0,w:0};
  if(!d.season){ov.innerHTML=`<div class="card" id="bpv"><h2>Passe de combat</h2><p>Aucune saison en cours pour le moment.</p><button class="ghost" id="fr_back" style="min-height:44px">Retour</button></div>`;ov.hidden=false;return}
  const per=d.xp_per_tier,max=d.tiers.length,lv=passLv(d),into=lv>=max?per:d.xp-lv*per,claim=passCount(d),dd=PASS.daily,dc=dailyCount(dd);
  let left='';if(d.ends_at){const ms=new Date(d.ends_at)-Date.now();const j=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);left=ms>0?(j>0?`${j} j ${h} h`:`${h} h`):'terminée'}
+ const premHTML=d=>{const P=d.prem;if(!P||!P.tiers.length)return'';const plv=premLv(d),pin=plv>=P.tiers.length?P.xp_per_tier:d.xp-plv*P.xp_per_tier;
+  const card=t=>{const got=P.claimed.includes(t.tier),ok=P.owned&&!got&&t.tier<=plv,cur=t.tier===plv+1;const rw=[];if(t.ps)rw.push(`<div class="rwi">${packSVG('s',52)}<b>${t.ps} pack${t.ps>1?'s':''}</b><small>de skins</small></div>`);if(t.pw)rw.push(`<div class="rwi">${packSVG('w',52)}<b>${t.pw} pack${t.pw>1?'s':''}</b><small>d'armes</small></div>`);
+   return `<div class="tr prem${got?' done':ok?' ok':' lock'}${cur?' cur':''}"><span class="n">${t.tier}</span><div class="rws">${rw.join('')}</div>${!P.owned?`<span class="lk">${CROWN(16)} ${(t.tier*P.xp_per_tier).toLocaleString('fr-FR')} XP</span>`:got?'<em>✓ Récupéré</em>':ok?`<button class="go" data-pclaim="${t.tier}">Récupérer</button>`:`<span class="lk">${cur?`${pin} / ${P.xp_per_tier} XP`:'🔒'}</span>`}</div>`};
+  return `<div class="premh"><div>${CROWN(26)}<b>Passe premium</b><small>${P.tiers.length} paliers, que des packs · 1 palier tous les ${P.xp_per_tier} XP</small></div>${P.owned?'<span class="pown">✓ Débloqué</span>':`<div class="pbuy"><button class="go" id="prem_buy" ${SH.j<P.price?'disabled':''}>Débloquer · ${P.price.toLocaleString('fr-FR')} jetons</button>${SH.j<P.price?`<small>Il te manque ${(P.price-SH.j).toLocaleString('fr-FR')} jetons</small>`:''}</div>`}</div><div class="track ptrack${P.owned?'':' locked'}">${P.tiers.map(card).join('')}</div>`};
  const tierCard=t=>{const got=d.claimed.includes(t.tier),ok=!got&&t.tier<=lv,cur=t.tier===lv+1,big=t.ps+t.pw>=2||t.tokens>=1000;
   const rw=[];if(t.tokens)rw.push(`<div class="rwi">${coinSVG(44)}<b>${t.tokens.toLocaleString('fr-FR')}</b><small>jetons</small></div>`);if(t.ps)rw.push(`<div class="rwi">${packSVG('s',58)}<b>${t.ps>1?t.ps+' ':''}Pack${t.ps>1?'s':''}</b><small>de skins</small></div>`);if(t.pw)rw.push(`<div class="rwi">${packSVG('w',58)}<b>${t.pw>1?t.pw+' ':''}Pack${t.pw>1?'s':''}</b><small>d'armes</small></div>`);
   return `<div class="tr${big?' big':''}${got?' done':ok?' ok':' lock'}${cur?' cur':''}"><span class="n">${t.tier}</span><div class="rws">${rw.join('')}</div>${got?'<em>✓ Récupéré</em>':ok?`<button class="go" data-claim="${t.tier}">Récupérer</button>`:`<span class="lk">${cur?`${into} / ${per} XP`:'🔒'}</span>`}</div>`};
@@ -1352,14 +1366,19 @@ function passScreen(msg,isErr){const d=PASS.data;state='menu';
  <div class="bptabs"><button class="${PASS.tab==='rw'?'on':''}" data-ptab="rw">Récompenses${claim?` <b>${claim}</b>`:''}</button><button class="${PASS.tab==='df'?'on':''}" data-ptab="df">Défis du jour${dc?` <b>${dc}</b>`:''}</button><button class="${PASS.tab==='pk'?'on':''}" data-ptab="pk">Mes packs${pk.s+pk.w?` <b>${pk.s+pk.w}</b>`:''}</button></div>
  ${ADM.on?`<div class="bpadm"><b>Admin</b><button data-ap2="max">Débloquer tous les paliers</button><button data-ap2="packs">+5 packs de chaque</button></div>`:''}
  <p role="status" class="bpmsg" style="color:${isErr?'#ff7a5a':'#9fe0a5'}">${msg?escH(msg):''}</p>
- ${PASS.tab==='rw'?`<div class="track">${d.tiers.map(tierCard).join('')}</div>${claim>1?`<div style="text-align:center;margin-top:12px"><button class="go" id="bp_all">Tout récupérer (${claim})</button></div>`:''}`
+ ${PASS.tab==='rw'?`<h3 class="trh">Passe gratuit</h3><div class="track">${d.tiers.map(tierCard).join('')}</div>${premHTML(d)}${claim+premCount(d)>1?`<div style="text-align:center;margin-top:12px"><button class="go" id="bp_all">Tout récupérer (${claim+premCount(d)})</button></div>`:''}`
  :PASS.tab==='df'?`<div class="dfs">${defis}</div><p class="bpx" style="text-align:center;margin-top:10px">Nouveaux défis dans ${reset||'—'}</p>`
  :`<div class="pks">${[['s','Pack de skins','Un skin exclusif au hasard parmi 14, du Commun au Mythique.'],['w','Pack d\'armes','Une arme exclusive au hasard parmi 10, du Rare au Mythique.']].map(([k,n,dsc])=>`<div class="pkc pc${k}"><div class="pki">${packSVG(k,92)}</div><b>${n}</b><small>${dsc}</small><span class="pkn">× ${pk[k]||0}</span><button class="go" data-open="${k}" ${pk[k]?'':'disabled'}>Ouvrir</button></div>`).join('')}</div>
    <div class="odds"><b>Chances par rareté</b>${RAR.map((r,i)=>`<span style="color:${r[1]}">${r[0]} ${[45,30,16,7,2][i]} %</span>`).join('')}<small>Tu ne peux pas tomber sur un objet que tu as déjà. Si tu as toute la collection, tu reçois des jetons à la place.</small></div>`}
  </div><div style="margin-top:14px;text-align:center"><button class="ghost" id="fr_back" style="min-height:44px">Retour</button></div></div>`;ov.hidden=false;
  const tk=ov.querySelector('.track');if(tk){const c=tk.querySelector('.tr.ok')||tk.querySelector('.tr.cur');if(c)tk.scrollLeft=c.offsetLeft-tk.clientWidth/2+c.clientWidth/2}}
-async function passClaim(tiers){let got=0,ps=0,pw=0,last=null;for(const t of tiers){try{const r=await rpc('bm_pass_claim',{p_token:ACC.token,p_tier:t});got+=r.tokens||0;ps+=r.ps||0;pw+=r.pw||0;last=r}catch(e){if(e.code!=='deja_recupere'){passScreen(e.code==='pas_debloque'?'Ce palier n\'est pas encore débloqué.':'Connexion au serveur impossible, réessaie.',true);break}}}
+async function passClaim(tiers,extra){let got=0,ps=extra?extra.ps:0,pw=extra?extra.pw:0,last=null;for(const t of tiers){try{const r=await rpc('bm_pass_claim',{p_token:ACC.token,p_tier:t});got+=r.tokens||0;ps+=r.ps||0;pw+=r.pw||0;last=r}catch(e){if(e.code!=='deja_recupere'){passScreen(e.code==='pas_debloque'?'Ce palier n\'est pas encore débloqué.':'Connexion au serveur impossible, réessaie.',true);break}}}
  if(last){applyShop(last.profile);PASS.data=last.pass;PASS.claimable=passCount(PASS.data);passBtn();SFX.buy();const parts=[];if(got)parts.push('+'+got.toLocaleString('fr-FR')+' jetons');if(ps)parts.push(`+${ps} pack${ps>1?'s':''} de skins`);if(pw)parts.push(`+${pw} pack${pw>1?'s':''} d'armes`);passScreen('Récupéré ! '+parts.join(' · ')+(ps||pw?' — ouvre-les dans « Mes packs ».':''))}}
+async function premClaim(tiers){let ps=0,pw=0,last=null;for(const t of tiers){try{const r=await rpc('bm_prem_claim',{p_token:ACC.token,p_tier:t});ps+=r.ps||0;pw+=r.pw||0;last=r}catch(e){if(e.code!=='deja_recupere'){passScreen(e.code==='pas_debloque'?'Ce palier n\'est pas encore débloqué.':e.code==='pas_premium'?'Débloque d\'abord le passe premium.':'Connexion au serveur impossible, réessaie.',true);return null}}}
+ if(last){PASS.data=last.pass;passBtn()}return{ps,pw}}
+async function premBuy(bt){const P=PASS.data&&PASS.data.prem;if(!P)return;if(!bt.dataset.ok){bt.dataset.ok=1;bt.textContent=`Confirmer : payer ${P.price.toLocaleString('fr-FR')} jetons ?`;return}bt.disabled=true;bt.textContent='Achat…';
+ try{await flushEarn();const r=await rpc('bm_premium_buy',{p_token:ACC.token});PASS.data=r.pass;applyShop(r.profile);passBtn();SFX.buy();passScreen('Passe premium débloqué ! Récupère tes packs ci-dessous.')}
+ catch(e){passScreen(e.code==='pas_assez'?'Pas assez de jetons.':e.code==='deja_achete'?'Tu as déjà le passe premium.':'Connexion au serveur impossible, réessaie.',true)}}
 async function dailyClaim(idx){try{const r=await rpc('bm_daily_claim',{p_token:ACC.token,p_idx:idx});PASS.daily=r.daily;PASS.data=r.pass;PASS.claimable=passCount(PASS.data);PASS.lv=passLv(PASS.data);passBtn();SFX.buy();passScreen(`Défi réussi ! +${r.xp} XP de passe.`)}catch(e){passScreen(e.code==='pas_fini'?'Ce défi n\'est pas encore terminé.':e.code==='deja_recupere'?'Déjà récupéré.':'Connexion au serveur impossible, réessaie.',true)}}
 async function adminPass(act,m,bt){if(!ADM.on||!ACC.token)return;if(act==='reset'&&bt&&!bt.dataset.ok){bt.dataset.ok=1;bt.textContent='Confirmer la remise à zéro ?';return}
  if(bt){bt.disabled=true}try{const r=await rpc('bm_admin_pass',{p_token:ACC.token,p_action:act});PASS.data=r.pass;PASS.claimable=passCount(r.pass);PASS.lv=passLv(r.pass);applyShop(r.profile);passBtn();
@@ -1623,7 +1642,10 @@ ov.addEventListener('click',e=>{
  const op=e.target.closest('[data-open]');if(op){packOpen(op.dataset.open);return}
  if(e.target.closest('#pk_back')){PASS.tab='pk';passScreen();return}
  if(e.target.closest('#pk_eq')){const res=ov.querySelector('.pres'),id=res.dataset.id,k=res.dataset.k;rpc('bm_equip',{p_token:ACC.token,p_item:id}).then(pr=>{applyShop(pr);stats();PASS.tab='pk';passScreen('Équipé : '+passItem(id).n+' !')}).catch(()=>passScreen('Impossible d\'équiper, réessaie.',true));return}
- if(e.target.closest('#bp_all')){const d=PASS.data,lv=Math.floor(d.xp/d.xp_per_tier);e.target.closest('#bp_all').disabled=true;passClaim(d.tiers.filter(t=>t.tier<=lv&&!d.claimed.includes(t.tier)).map(t=>t.tier));return}
+ if(e.target.closest('#bp_all')){const d=PASS.data,lv=passLv(d),P=d.prem;e.target.closest('#bp_all').disabled=true;const ft=d.tiers.filter(t=>t.tier<=lv&&!d.claimed.includes(t.tier)).map(t=>t.tier),pt=P&&P.owned?P.tiers.filter(t=>t.tier<=premLv(d)&&!P.claimed.includes(t.tier)).map(t=>t.tier):[];
+  (async()=>{const pr=pt.length?await premClaim(pt):{ps:0,pw:0};if(ft.length)await passClaim(ft,pr);else if(pr){SFX.buy();passScreen(`Récupéré ! +${pr.ps} packs de skins · +${pr.pw} packs d'armes — ouvre-les dans « Mes packs ».`)}})();return}
+ const pcl=e.target.closest('[data-pclaim]');if(pcl){pcl.disabled=true;pcl.textContent='…';premClaim([+pcl.dataset.pclaim]).then(r=>{if(r){SFX.buy();passScreen(`Récupéré ! ${r.ps?`+${r.ps} pack${r.ps>1?'s':''} de skins `:''}${r.pw?`+${r.pw} pack${r.pw>1?'s':''} d'armes`:''} — ouvre-les dans « Mes packs ».`)}});return}
+ if(e.target.closest('#prem_buy')){premBuy(e.target.closest('#prem_buy'));return}
  if(e.target.closest('#revive')){revive();return}
  if(e.target.closest('#g_new')){netCreate();return}
  if(e.target.closest('#g_go')){netStartGame();return}
