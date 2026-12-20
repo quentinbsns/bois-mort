@@ -50,6 +50,7 @@ body.fs #c{height:100%!important}
 @keyframes onlp{50%{opacity:.4}}
 body:has(#shop:not([hidden])) .onl{display:none}
 body:has(#ov:not([hidden])) .onl{top:auto;bottom:14px}
+body:has(#bpv) .onl{display:none}
 @media (max-width:560px){.onl span{display:none}.onl{padding:4px 10px;top:8px}}
 .codef{margin:12px 0 4px;padding:12px 14px;border:1px solid #3a4436;border-radius:8px;background:rgba(20,28,18,.6)}
 .codef label{display:block;font-weight:700;margin-bottom:8px;color:var(--lamp)}
@@ -64,6 +65,7 @@ body:has(#ov:not([hidden])) .onl{top:auto;bottom:14px}
 .bp .bpbar{position:relative;height:20px}.bp .bpbar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 12px Barlow,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
 .bpx{display:block;color:var(--mute);font-size:12px;margin-top:4px}
 .bptabs{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}.bptabs button{flex:1;min-height:42px;background:rgba(0,0,0,.4);border:1px solid #3a4436;color:var(--ink);border-radius:8px;font-weight:700}.bptabs button.on{background:linear-gradient(#ffb347,#e08a2a);color:#1a0e04;border-color:#ffd27a}.bptabs b{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#e0473a;color:#fff;font-size:12px;margin-left:4px}
+.bpadm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border:1px dashed rgba(255,150,90,.5);border-radius:8px;background:rgba(60,20,10,.35)}.bpadm b{color:#ffb38a;font-size:13px}.bpadm button{min-height:34px;padding:0 12px;font-size:13px;background:#2a140c;color:#ffd2b0;border:1px solid #6a3a24;border-radius:6px}
 .bpmsg{min-height:1.3em;margin:6px 0;font-size:14px;text-align:center}
 .track{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity}.track .tr{flex:0 0 128px;scroll-snap-align:center}
 .bp .tr .n{position:absolute;top:-1px;left:-1px;min-width:26px;height:22px;padding:0 6px;border-radius:8px 0 8px 0;background:#2f3b2b;color:#fff;font:800 12px Barlow,sans-serif;display:flex;align-items:center;justify-content:center}
@@ -74,13 +76,22 @@ body:has(#ov:not([hidden])) .onl{top:auto;bottom:14px}
 .dff{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}.dff button{min-height:34px;padding:0 14px}.dff em{font-style:normal;color:#9fe0a5}
 .pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.pkc{position:relative;border-radius:12px;padding:18px 14px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid}
 .pkc.pcs{background:linear-gradient(160deg,rgba(194,122,255,.22),rgba(14,19,13,.9));border-color:#8a5ac8}.pkc.pcw{background:linear-gradient(160deg,rgba(255,154,58,.22),rgba(14,19,13,.9));border-color:#c9782a}
-.pki svg{width:70px;height:70px;filter:drop-shadow(0 0 10px rgba(255,255,255,.25))}.pkc small{color:var(--mute);font-size:12px}.pkn{font:900 22px Barlow,sans-serif}.pkc button{min-height:42px;width:100%}
+.pki{height:96px;display:flex;align-items:center;justify-content:center}.pki svg{filter:drop-shadow(0 0 12px rgba(255,255,255,.22));transition:transform .2s}.pkc:hover .pki svg{transform:translateY(-3px) rotate(-3deg)}
+.ico .foil{animation:foil 3.2s linear infinite}@keyframes foil{from{transform:translateX(-30px)}to{transform:translateX(60px)}}.pkc small{color:var(--mute);font-size:12px}.pkn{font:900 22px Barlow,sans-serif}.pkc button{min-height:42px;width:100%}
 .odds{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;justify-content:center}.odds b{flex-basis:100%;text-align:center}.odds small{flex-basis:100%;text-align:center;color:var(--mute)}
 .pko{text-align:center}.reel{position:relative;overflow:hidden;border:1px solid #3a4436;border-radius:10px;background:#070a07;padding:10px 0;margin:10px 0}
 .rl{display:flex;gap:8px;will-change:transform;padding-left:8px}.ri{flex:0 0 150px;border-radius:8px;border-bottom:4px solid var(--rc);background:linear-gradient(180deg,rgba(255,255,255,.04),color-mix(in srgb,var(--rc) 22%,transparent));padding:6px;display:flex;flex-direction:column;gap:4px}
 .ri canvas{width:100%;height:auto;border-radius:4px}.ri span{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ptr{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#ffd27a;box-shadow:0 0 10px #ffb347}
 .win{margin:6px auto 12px;max-width:320px;padding:14px;border-radius:12px;border:2px solid var(--rc,#3a4436);box-shadow:0 0 30px color-mix(in srgb,var(--rc,#000) 55%,transparent);background:rgba(10,14,10,.9);display:flex;flex-direction:column;align-items:center;gap:6px;animation:winp .5s ease-out}
+.win{position:relative;overflow:hidden}.win>*{position:relative}.win .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rc) 40%,transparent) 0 10deg,transparent 10deg 24deg);animation:spin 9s linear infinite;opacity:.55;pointer-events:none}@keyframes spin{to{transform:rotate(360deg)}}
+.pkintro{position:relative;height:240px;display:flex;align-items:center;justify-content:center}.pkbox{animation:pkshake 1.5s ease-in forwards;filter:drop-shadow(0 0 20px rgba(255,210,120,.5))}
+@keyframes pkshake{0%{transform:scale(.6) rotate(0)}15%{transform:scale(1) rotate(0)}30%{transform:rotate(-4deg)}38%{transform:rotate(4deg)}46%{transform:rotate(-6deg)}54%{transform:rotate(6deg)}62%{transform:rotate(-9deg) scale(1.04)}70%{transform:rotate(9deg) scale(1.06)}78%{transform:rotate(-12deg) scale(1.08)}86%{transform:rotate(12deg) scale(1.1)}94%{transform:rotate(-14deg) scale(1.12)}100%{transform:rotate(0) scale(1.15);filter:drop-shadow(0 0 45px rgba(255,230,160,1)) brightness(1.4)}}
+.pkbox.pop{animation:pkpop .45s ease-out forwards}@keyframes pkpop{to{transform:scale(2.2);opacity:0;filter:brightness(3)}}
+.pkflash{position:absolute;inset:-40px;background:radial-gradient(circle,rgba(255,240,200,.95),rgba(255,200,120,0) 60%);opacity:0;animation:pkfl 1.95s ease-out forwards;pointer-events:none}@keyframes pkfl{0%,74%{opacity:0}80%{opacity:1}100%{opacity:0}}
+.pko{position:relative}.burst{position:absolute;left:50%;top:62%;width:0;height:0;pointer-events:none;z-index:5}.burst i{position:absolute;width:7px;height:7px;border-radius:2px;background:var(--rc);box-shadow:0 0 8px var(--rc);animation:bst var(--t) ease-out forwards;transform:rotate(var(--a))}
+@keyframes bst{from{transform:rotate(var(--a)) translateX(0) scale(1);opacity:1}to{transform:rotate(var(--a)) translateX(var(--d)) scale(.3);opacity:0}}
+.myth{position:fixed;inset:0;background:radial-gradient(circle,rgba(255,74,90,.55),rgba(255,74,90,0) 70%);animation:myth 1.6s ease-out forwards;pointer-events:none;z-index:4}@keyframes myth{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
 .win canvas{width:100%;border-radius:6px}.win b{font-size:22px}.win small{color:var(--mute)}@keyframes winp{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .bp{max-width:820px;margin:0 auto;text-align:left}
 .bp .bph{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:6px}.bp .bph b{font-size:18px;color:var(--lamp)}.bp .bph span{color:var(--mute);font-size:13px}
@@ -1304,8 +1315,26 @@ async function progFlush(){if(!ACC.token||cheat)return;progMark();const dk=Math.
 function passItem(id){return[...WEAP,...SKINS,...LAMPS].find(z=>z.id===id)}
 function itemKind(it){return WEAP.includes(it)?'armes':SKINS.includes(it)?'skins':'lampes'}
 function drawItem(c,it){const old=tab;tab=itemKind(it);try{preview(c,it)}catch(e){}tab=old}
-const COIN='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e8b23a" stroke="#8a5a12" stroke-width="1.5"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff3b0" stroke-width="1.2" opacity=".7"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="900" fill="#6a3c08">J</text></svg>';
-const PKI=(k)=>`<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="pg${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${k==='s'?'#c27aff':'#ff9a3a'}"/><stop offset="1" stop-color="${k==='s'?'#4a1a8a':'#8a2a0a'}"/></linearGradient></defs><rect x="5" y="9" width="30" height="26" rx="4" fill="url(#pg${k})" stroke="#fff" stroke-opacity=".35"/><rect x="5" y="9" width="30" height="7" rx="3" fill="#000" opacity=".25"/><rect x="18" y="9" width="4" height="26" fill="#ffd27a"/><path d="M20 9c-4-6-11-5-9 0zM20 9c4-6 11-5 9 0z" fill="#ffd27a"/>${k==='s'?'<circle cx="20" cy="24" r="4.5" fill="#fff" opacity=".85"/>':'<path d="M12 26h14v-3l4 4-4 4v-3H12z" fill="#fff" opacity=".85"/>'}</svg>`;
+let ICN=0;
+function coinSVG(sz){const u='c'+(++ICN);return `<svg class="ico" viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true"><defs><radialGradient id="${u}a" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".3" stop-color="#ffd54a"/><stop offset=".72" stop-color="#d8901a"/><stop offset="1" stop-color="#8a5310"/></radialGradient><linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#6a3806"/></linearGradient></defs>
+<ellipse cx="20" cy="36.5" rx="13" ry="2.2" fill="#000" opacity=".35"/><circle cx="20" cy="20" r="17" fill="url(#${u}b)"/><circle cx="20" cy="20" r="14.2" fill="url(#${u}a)" stroke="#a8680e" stroke-width=".9"/>
+<circle cx="20" cy="20" r="11.6" fill="none" stroke="#fff4c0" stroke-opacity=".6" stroke-width="1" stroke-dasharray="1.5 1.6"/>
+<text x="20.6" y="24.6" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="12.5" fill="#fff3b8" opacity=".6">30</text><text x="20" y="24" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="12.5" fill="#7a4508">30</text>
+<path d="M9 14a12 12 0 0 1 9-7" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`}
+function packSVG(k,sz){const u='p'+(++ICN);
+ if(k==='s')return `<svg class="ico" viewBox="0 0 64 80" width="${sz*.8}" height="${sz}" aria-hidden="true"><defs><linearGradient id="${u}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a4ff"/><stop offset=".45" stop-color="#8a3ae0"/><stop offset="1" stop-color="#2e0a5a"/></linearGradient><linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${u}c"><path d="M8 8l3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3v64l-3 3-3-3-3 3-3-3-3 3-3-3-3 3-3-3-3 3-3-3-3 3-3-3-3 3-3-3-3 3-3-3z"/></clipPath></defs>
+<ellipse cx="32" cy="77" rx="22" ry="2.5" fill="#000" opacity=".4"/><g clip-path="url(#${u}c)"><rect x="0" y="0" width="64" height="80" fill="url(#${u}a)"/>
+<path d="M-10 60L40-10h10L0 60z" fill="url(#${u}b)" class="foil"/><circle cx="32" cy="34" r="17" fill="#1a0630" opacity=".55"/><circle cx="32" cy="34" r="17" fill="none" stroke="#ffd27a" stroke-width="1.4"/>
+<circle cx="32" cy="29" r="6.2" fill="#ffe8ff"/><path d="M20.5 46c1.5-7 6-10 11.5-10s10 3 11.5 10z" fill="#ffe8ff"/><path d="M26 24.5c2-4 10-4 12 0l-1 2c-3-2-7-2-10 0z" fill="#ffd27a"/>
+<rect x="8" y="57" width="48" height="10" fill="#ffd27a"/><text x="32" y="65" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="8.5" fill="#2e0a5a" letter-spacing="1">SKINS</text>
+<rect x="8" y="5" width="48" height="5" fill="#000" opacity=".25"/><rect x="8" y="70" width="48" height="5" fill="#000" opacity=".25"/></g></svg>`;
+ return `<svg class="ico" viewBox="0 0 80 72" width="${sz}" height="${sz*.9}" aria-hidden="true"><defs><linearGradient id="${u}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8a4a"/><stop offset="1" stop-color="#3a4422"/></linearGradient><linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8dcd0"/><stop offset="1" stop-color="#6a6e64"/></linearGradient><linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e9e58"/><stop offset="1" stop-color="#55622f"/></linearGradient></defs>
+<ellipse cx="40" cy="69" rx="32" ry="2.6" fill="#000" opacity=".4"/><rect x="6" y="20" width="68" height="46" rx="3" fill="url(#${u}a)" stroke="#232a12" stroke-width="1.5"/>
+<path d="M6 35h68M6 50h68" stroke="#232a12" stroke-opacity=".55" stroke-width="1.2"/><path d="M4 12h72l-3 10H7z" fill="url(#${u}c)" stroke="#232a12" stroke-width="1.5"/>
+<g fill="url(#${u}b)" stroke="#2a2a26" stroke-width=".8"><path d="M6 20h9v5H11v41H6z"/><path d="M74 20h-9v5h4v41h5z"/><rect x="34" y="17" width="12" height="9" rx="1.5"/></g><circle cx="40" cy="21.5" r="1.6" fill="#2a2a26"/>
+<g transform="translate(40 44)"><circle r="12" fill="#1a1f0e" opacity=".55"/><circle r="9.5" fill="none" stroke="#ffb347" stroke-width="2"/><path d="M0-13v7M0 6v7M-13 0h7M6 0h7" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round"/><circle r="2.2" fill="#ffb347"/></g>
+<rect x="24" y="58" width="32" height="7" rx="1" fill="#ffb347"/><text x="40" y="63.8" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="6.5" fill="#2a1a08" letter-spacing="1">ARMES</text></svg>`}
+const COIN=coinSVG(34),PKI=k=>packSVG(k,40);
 function passScreen(msg,isErr){const d=PASS.data;state='menu';
  if(!d){ov.innerHTML=`<div class="card" id="bpv"><h2>Passe de combat</h2><p>Chargement…</p></div>`;ov.hidden=false;passRefresh();return}
  const pk=d.packs||{s:0,w:0};
@@ -1313,7 +1342,7 @@ function passScreen(msg,isErr){const d=PASS.data;state='menu';
  const per=d.xp_per_tier,max=d.tiers.length,lv=passLv(d),into=lv>=max?per:d.xp-lv*per,claim=passCount(d),dd=PASS.daily,dc=dailyCount(dd);
  let left='';if(d.ends_at){const ms=new Date(d.ends_at)-Date.now();const j=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);left=ms>0?(j>0?`${j} j ${h} h`:`${h} h`):'terminée'}
  const tierCard=t=>{const got=d.claimed.includes(t.tier),ok=!got&&t.tier<=lv,cur=t.tier===lv+1,big=t.ps+t.pw>=2||t.tokens>=1000;
-  const rw=[];if(t.tokens)rw.push(`<div class="rwi">${COIN}<b>${t.tokens.toLocaleString('fr-FR')}</b><small>jetons</small></div>`);if(t.ps)rw.push(`<div class="rwi">${PKI('s')}<b>${t.ps>1?t.ps+' ':''}Pack${t.ps>1?'s':''}</b><small>de skins</small></div>`);if(t.pw)rw.push(`<div class="rwi">${PKI('w')}<b>${t.pw>1?t.pw+' ':''}Pack${t.pw>1?'s':''}</b><small>d'armes</small></div>`);
+  const rw=[];if(t.tokens)rw.push(`<div class="rwi">${coinSVG(44)}<b>${t.tokens.toLocaleString('fr-FR')}</b><small>jetons</small></div>`);if(t.ps)rw.push(`<div class="rwi">${packSVG('s',58)}<b>${t.ps>1?t.ps+' ':''}Pack${t.ps>1?'s':''}</b><small>de skins</small></div>`);if(t.pw)rw.push(`<div class="rwi">${packSVG('w',58)}<b>${t.pw>1?t.pw+' ':''}Pack${t.pw>1?'s':''}</b><small>d'armes</small></div>`);
   return `<div class="tr${big?' big':''}${got?' done':ok?' ok':' lock'}${cur?' cur':''}"><span class="n">${t.tier}</span><div class="rws">${rw.join('')}</div>${got?'<em>✓ Récupéré</em>':ok?`<button class="go" data-claim="${t.tier}">Récupérer</button>`:`<span class="lk">${cur?`${into} / ${per} XP`:'🔒'}</span>`}</div>`};
  const defis=dd&&dd.defis?dd.defis.map(f=>{const done=f.progress>=f.goal;return `<div class="df${f.claimed?' done':done?' ok':''}"><div class="dft"><b>${escH(f.label)}</b><span>+${f.xp} XP</span></div><div class="dfb"><i style="width:${(100*f.progress/f.goal).toFixed(1)}%"></i></div><div class="dff"><span>${f.progress} / ${f.goal}</span>${f.claimed?'<em>✓ Récupéré</em>':done?`<button class="go" data-dclaim="${f.idx}">Récupérer</button>`:''}</div></div>`}).join(''):'<p class="vide">Chargement…</p>';
  let reset='';if(dd&&dd.reset_at){const ms=new Date(dd.reset_at)-Date.now();reset=`${Math.floor(ms/36e5)} h ${Math.floor(ms%36e5/6e4)} min`}
@@ -1321,16 +1350,22 @@ function passScreen(msg,isErr){const d=PASS.data;state='menu';
  <div class="bptop"><div class="lvb"><small>PALIER</small><b>${lv}</b></div><div class="bpinfo"><h2>Passe de combat</h2><div class="bph"><b>${escH(d.name)}</b>${left?`<span>⏳ Fin dans ${left}</span>`:''}</div>
   <div class="bpbar"><i style="width:${(lv>=max?100:100*into/per).toFixed(1)}%"></i><span>${lv>=max?'Passe terminé !':`${into} / ${per} XP · palier ${lv+1}`}</span></div><small class="bpx">1 jeton gagné en jouant = 1 XP · défis du jour = XP bonus</small></div></div>
  <div class="bptabs"><button class="${PASS.tab==='rw'?'on':''}" data-ptab="rw">Récompenses${claim?` <b>${claim}</b>`:''}</button><button class="${PASS.tab==='df'?'on':''}" data-ptab="df">Défis du jour${dc?` <b>${dc}</b>`:''}</button><button class="${PASS.tab==='pk'?'on':''}" data-ptab="pk">Mes packs${pk.s+pk.w?` <b>${pk.s+pk.w}</b>`:''}</button></div>
+ ${ADM.on?`<div class="bpadm"><b>Admin</b><button data-ap2="max">Débloquer tous les paliers</button><button data-ap2="packs">+5 packs de chaque</button></div>`:''}
  <p role="status" class="bpmsg" style="color:${isErr?'#ff7a5a':'#9fe0a5'}">${msg?escH(msg):''}</p>
  ${PASS.tab==='rw'?`<div class="track">${d.tiers.map(tierCard).join('')}</div>${claim>1?`<div style="text-align:center;margin-top:12px"><button class="go" id="bp_all">Tout récupérer (${claim})</button></div>`:''}`
  :PASS.tab==='df'?`<div class="dfs">${defis}</div><p class="bpx" style="text-align:center;margin-top:10px">Nouveaux défis dans ${reset||'—'}</p>`
- :`<div class="pks">${[['s','Pack de skins','Un skin exclusif au hasard parmi 14, du Commun au Mythique.'],['w','Pack d\'armes','Une arme exclusive au hasard parmi 10, du Rare au Mythique.']].map(([k,n,dsc])=>`<div class="pkc pc${k}"><div class="pki">${PKI(k)}</div><b>${n}</b><small>${dsc}</small><span class="pkn">× ${pk[k]||0}</span><button class="go" data-open="${k}" ${pk[k]?'':'disabled'}>Ouvrir</button></div>`).join('')}</div>
+ :`<div class="pks">${[['s','Pack de skins','Un skin exclusif au hasard parmi 14, du Commun au Mythique.'],['w','Pack d\'armes','Une arme exclusive au hasard parmi 10, du Rare au Mythique.']].map(([k,n,dsc])=>`<div class="pkc pc${k}"><div class="pki">${packSVG(k,92)}</div><b>${n}</b><small>${dsc}</small><span class="pkn">× ${pk[k]||0}</span><button class="go" data-open="${k}" ${pk[k]?'':'disabled'}>Ouvrir</button></div>`).join('')}</div>
    <div class="odds"><b>Chances par rareté</b>${RAR.map((r,i)=>`<span style="color:${r[1]}">${r[0]} ${[45,30,16,7,2][i]} %</span>`).join('')}<small>Tu ne peux pas tomber sur un objet que tu as déjà. Si tu as toute la collection, tu reçois des jetons à la place.</small></div>`}
  </div><div style="margin-top:14px;text-align:center"><button class="ghost" id="fr_back" style="min-height:44px">Retour</button></div></div>`;ov.hidden=false;
  const tk=ov.querySelector('.track');if(tk){const c=tk.querySelector('.tr.ok')||tk.querySelector('.tr.cur');if(c)tk.scrollLeft=c.offsetLeft-tk.clientWidth/2+c.clientWidth/2}}
 async function passClaim(tiers){let got=0,ps=0,pw=0,last=null;for(const t of tiers){try{const r=await rpc('bm_pass_claim',{p_token:ACC.token,p_tier:t});got+=r.tokens||0;ps+=r.ps||0;pw+=r.pw||0;last=r}catch(e){if(e.code!=='deja_recupere'){passScreen(e.code==='pas_debloque'?'Ce palier n\'est pas encore débloqué.':'Connexion au serveur impossible, réessaie.',true);break}}}
  if(last){applyShop(last.profile);PASS.data=last.pass;PASS.claimable=passCount(PASS.data);passBtn();SFX.buy();const parts=[];if(got)parts.push('+'+got.toLocaleString('fr-FR')+' jetons');if(ps)parts.push(`+${ps} pack${ps>1?'s':''} de skins`);if(pw)parts.push(`+${pw} pack${pw>1?'s':''} d'armes`);passScreen('Récupéré ! '+parts.join(' · ')+(ps||pw?' — ouvre-les dans « Mes packs ».':''))}}
 async function dailyClaim(idx){try{const r=await rpc('bm_daily_claim',{p_token:ACC.token,p_idx:idx});PASS.daily=r.daily;PASS.data=r.pass;PASS.claimable=passCount(PASS.data);PASS.lv=passLv(PASS.data);passBtn();SFX.buy();passScreen(`Défi réussi ! +${r.xp} XP de passe.`)}catch(e){passScreen(e.code==='pas_fini'?'Ce défi n\'est pas encore terminé.':e.code==='deja_recupere'?'Déjà récupéré.':'Connexion au serveur impossible, réessaie.',true)}}
+async function adminPass(act,m,bt){if(!ADM.on||!ACC.token)return;if(act==='reset'&&bt&&!bt.dataset.ok){bt.dataset.ok=1;bt.textContent='Confirmer la remise à zéro ?';return}
+ if(bt){bt.disabled=true}try{const r=await rpc('bm_admin_pass',{p_token:ACC.token,p_action:act});PASS.data=r.pass;PASS.claimable=passCount(r.pass);PASS.lv=passLv(r.pass);applyShop(r.profile);passBtn();
+  const t=act==='max'?'Tous les paliers sont débloqués : va les récupérer dans le passe.':act==='packs'?'+5 packs de skins et +5 packs d\'armes ajoutés.':'Passe remis à zéro.';if(m){m.textContent=t;m.style.color='#9fe0a5'}if(ov.querySelector('#bpv')&&!ov.querySelector('#pko'))passScreen(t)}
+ catch(e){if(m){m.textContent=e.code==='interdit'?"Ce compte n'est pas administrateur.":'Connexion au serveur impossible, réessaie.';m.style.color='#ff7a5a'}}
+ if(bt){bt.disabled=false;if(act==='reset'){delete bt.dataset.ok;bt.textContent='Réinitialiser mon passe'}}}
 async function packOpen(k){const b=ov.querySelector(`[data-open="${k}"]`);if(b){b.disabled=true;b.textContent='…'}
  let r;try{r=await rpc('bm_pack_open',{p_token:ACC.token,p_kind:k})}catch(e){passScreen(e.code==='pas_de_pack'?'Tu n\'as plus de pack de ce type.':'Connexion au serveur impossible, réessaie.',true);return}
  PASS.data=r.pass;applyShop(r.profile);passBtn();
@@ -1338,15 +1373,19 @@ async function packOpen(k){const b=ov.querySelector(`[data-open="${k}"]`);if(b){
  const W=[45,30,16,7,2],pickR=()=>{let x=Math.random()*100;for(let i=0;i<5;i++){if((x-=W[i])<0)return i}return 0};
  const strip=[];for(let i=0;i<34;i++){const rr=pickR();let c=pool.filter(z=>z.rar===rr);if(!c.length)c=pool;strip.push(c[Math.random()*c.length|0])}
  const WIN=28;if(won)strip[WIN]=won;
- ov.innerHTML=`<div class="card" id="bpv"><div id="pko" class="pko"><h2>${k==='s'?'Pack de skins':'Pack d\'armes'}</h2><div class="reel"><div class="rl">${strip.map((it,i)=>`<div class="ri" style="--rc:${RAR[it.rar][1]}"><canvas width="240" height="130" data-i="${i}"></canvas><span>${escH(it.n)}</span></div>`).join('')}</div><i class="ptr"></i></div>
+ ov.innerHTML=`<div class="card" id="bpv"><div id="pko" class="pko"><h2>${k==='s'?'Pack de skins':'Pack d\'armes'}</h2><div class="pkintro"><div class="pkbox">${packSVG(k,170)}</div><div class="pkflash"></div></div><div class="reel" style="visibility:hidden"><div class="rl">${strip.map((it,i)=>`<div class="ri" style="--rc:${RAR[it.rar][1]}"><canvas width="240" height="130" data-i="${i}"></canvas><span>${escH(it.n)}</span></div>`).join('')}</div><i class="ptr"></i></div>
  <div class="pres" hidden></div></div></div>`;ov.hidden=false;
  ov.querySelectorAll('.rl canvas').forEach(c=>drawItem(c,strip[+c.dataset.i]));
  const rl=ov.querySelector('.rl'),reel=ov.querySelector('.reel'),cw=rl.children[0].offsetWidth+8;
- const target=WIN*cw-reel.clientWidth/2+cw/2+(Math.random()-.5)*cw*.5;const T0=performance.now(),DUR=5200;let lastI=-1;
+ const intro=ov.querySelector('.pkintro'),box=ov.querySelector('.pkbox');SFX.click&&SFX.click();
+ await new Promise(res=>setTimeout(res,1500));if(!ov.querySelector('#pko'))return;box.classList.add('pop');SFX.explode&&SFX.explode(false);
+ await new Promise(res=>setTimeout(res,450));if(!ov.querySelector('#pko'))return;intro.remove();reel.style.visibility='visible';
+ const target=WIN*cw-reel.clientWidth/2+cw/2+(Math.random()-.5)*cw*.5;const T0=performance.now(),DUR=4600;let lastI=-1;
  const step=now=>{const x=Math.min(1,(now-T0)/DUR),e=1-Math.pow(1-x,4);const pos=target*e;rl.style.transform=`translateX(${-pos}px)`;const ci=Math.floor((pos+reel.clientWidth/2)/cw);if(ci!==lastI){lastI=ci;SFX.click&&SFX.click()}
   if(x<1)requestAnimationFrame(step);else{rl.style.transform=`translateX(${-(WIN*cw-reel.clientWidth/2+cw/2)}px)`;showWin()}};requestAnimationFrame(step);
  function showWin(){const res=ov.querySelector('.pres');if(!res)return;SFX.buy();
-  if(won){const rc=RAR[won.rar];res.innerHTML=`<div class="win" style="--rc:${rc[1]}"><canvas width="240" height="130"></canvas><em class="rar" style="color:${rc[1]};border-color:${rc[1]}">${rc[0]}</em><b>${escH(won.n)}</b><small>${escH(won.d)}</small></div><div class="lx"><button class="go" id="pk_eq">Équiper</button> ${(PASS.data.packs||{})[k]?`<button class="ghost" data-open="${k}" style="min-height:44px">Ouvrir un autre (${PASS.data.packs[k]})</button> `:''}<button class="ghost" id="pk_back" style="min-height:44px">Retour au passe</button></div>`;
+  if(won){const rc=RAR[won.rar];const fx=ov.querySelector('#pko');fx.insertAdjacentHTML('beforeend',`<div class="burst" style="--rc:${rc[1]}">${Array.from({length:won.rar>=3?46:26},(_,i)=>`<i style="--a:${(i*137.5)%360}deg;--d:${120+Math.random()*220}px;--t:${.7+Math.random()*.7}s"></i>`).join('')}</div>${won.rar>=4?'<div class="myth"></div>':''}`);setTimeout(()=>{const b=fx.querySelector('.burst');if(b)b.remove();const m=fx.querySelector('.myth');if(m)m.remove()},2200);
+   res.innerHTML=`<div class="win" style="--rc:${rc[1]}"><div class="rays"></div><canvas width="240" height="130"></canvas><em class="rar" style="color:${rc[1]};border-color:${rc[1]}">${rc[0]}</em><b>${escH(won.n)}</b><small>${escH(won.d)}</small></div><div class="lx"><button class="go" id="pk_eq">Équiper</button> ${(PASS.data.packs||{})[k]?`<button class="ghost" data-open="${k}" style="min-height:44px">Ouvrir un autre (${PASS.data.packs[k]})</button> `:''}<button class="ghost" id="pk_back" style="min-height:44px">Retour au passe</button></div>`;
    drawItem(res.querySelector('canvas'),won);res.dataset.id=won.id;res.dataset.k=k}
   else res.innerHTML=`<div class="win"><b>Collection complète !</b><small>Tu as déjà tout ce pack : tu reçois ${r.tokens.toLocaleString('fr-FR')} jetons à la place.</small></div><div class="lx"><button class="ghost" id="pk_back" style="min-height:44px">Retour au passe</button></div>`;
   res.hidden=false}}
@@ -1493,6 +1532,7 @@ function renderShop(){
   ${(state==='play'||state==='pause'||state==='up')&&(!NET.on||NET.host)?'<button id="admskip">Passer la vague</button>':''}
   ${!NET.on?'<input type="number" id="admw" min="1" max="30" inputmode="numeric" placeholder="Vague (1 à 30)"><button id="admgo">Aller à cette vague</button>':''}
   <button id="admrst">Tout remettre à zéro</button><button id="admoff">Quitter le mode admin</button>
+  <div class="admgive"><b>Passe de combat</b><div><button data-ap="max">Débloquer tous les paliers</button><button data-ap="packs">+5 packs de chaque</button><button data-ap="reset">Réinitialiser mon passe</button></div><p id="ap_m" role="status"></p></div>
   <div class="admgive"><b>Envoyer des jetons à un joueur</b><div><input id="gv_p" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Pseudo du joueur"><input id="gv_n" type="number" min="1" max="1000000" inputmode="numeric" placeholder="Montant"><button id="gv_go">Envoyer</button></div><p id="gv_m" role="status"></p></div></div>`:''}
  <div class="tabs">${[['armes','Armes'],['skins','Skins'],['lampes','Lampes']].map(([k,n])=>`<button class="tb${k===tab?' on':''}" data-t="${k}">${n}</button>`).join('')}</div>
  <p class="shp">Tu gagnes 2 jetons par créature, 12 par colosse, 25 par vague finie et 250 si tu vas jusqu'au bout. Connecte-toi pour garder tes jetons et tes achats sur ton compte.</p>
@@ -1523,6 +1563,7 @@ shop.addEventListener('click',e=>{
  if(e.target.closest('#admall')){adm('bm_admin_unlock',{});return}
  const rs=e.target.closest('#admrst');if(rs){if(rs.dataset.ok){adm('bm_admin_reset',{})}else{rs.dataset.ok=1;rs.textContent='Sûr ? Clique encore pour tout effacer'}return}
  if(e.target.closest('#admoff')){ADM.on=false;ADM.god=false;renderShop();return}
+ const ap=e.target.closest('[data-ap]');if(ap&&shop.contains(ap)){adminPass(ap.dataset.ap,shop.querySelector('#ap_m'),ap);return}
  if(e.target.closest('#gv_go')){if(!ADM.on||!ACC.token)return;const ps=shop.querySelector('#gv_p').value.trim(),n=Math.floor(+shop.querySelector('#gv_n').value||0),m=shop.querySelector('#gv_m'),bt=e.target.closest('#gv_go');
   if(!/^[A-Za-z0-9_-]{3,16}$/.test(ps)){m.textContent='Pseudo invalide.';m.style.color='#ff7a5a';return}
   if(n<1||n>1000000){m.textContent='Montant entre 1 et 1 000 000.';m.style.color='#ff7a5a';return}
@@ -1576,6 +1617,7 @@ ov.addEventListener('click',e=>{
  if(e.target.closest('#grp')){grpScreen();return}
  if(e.target.closest('#bpb')){passScreen();passRefresh();return}
  const cl=e.target.closest('[data-claim]');if(cl){cl.disabled=true;cl.textContent='…';passClaim([+cl.dataset.claim]);return}
+ const ap2=e.target.closest('[data-ap2]');if(ap2){adminPass(ap2.dataset.ap2,null,ap2);return}
  const pt=e.target.closest('[data-ptab]');if(pt){PASS.tab=pt.dataset.ptab;passScreen();return}
  const dcl=e.target.closest('[data-dclaim]');if(dcl){dcl.disabled=true;dailyClaim(+dcl.dataset.dclaim);return}
  const op=e.target.closest('[data-open]');if(op){packOpen(op.dataset.open);return}
