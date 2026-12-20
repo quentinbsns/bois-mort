@@ -96,7 +96,13 @@ body:has(#bpv) .onl{display:none}
 @keyframes pkshake{0%{transform:scale(.6) rotate(0)}15%{transform:scale(1) rotate(0)}30%{transform:rotate(-4deg)}38%{transform:rotate(4deg)}46%{transform:rotate(-6deg)}54%{transform:rotate(6deg)}62%{transform:rotate(-9deg) scale(1.04)}70%{transform:rotate(9deg) scale(1.06)}78%{transform:rotate(-12deg) scale(1.08)}86%{transform:rotate(12deg) scale(1.1)}94%{transform:rotate(-14deg) scale(1.12)}100%{transform:rotate(0) scale(1.15);filter:drop-shadow(0 0 45px rgba(255,230,160,1)) brightness(1.4)}}
 .pkbox.pop{animation:pkpop .45s ease-out forwards}@keyframes pkpop{to{transform:scale(2.2);opacity:0;filter:brightness(3)}}
 .pkflash{position:absolute;inset:-40px;background:radial-gradient(circle,rgba(255,240,200,.95),rgba(255,200,120,0) 60%);opacity:0;animation:pkfl 1.95s ease-out forwards;pointer-events:none}@keyframes pkfl{0%,74%{opacity:0}80%{opacity:1}100%{opacity:0}}
-.pko{position:relative}.burst{position:absolute;left:50%;top:62%;width:0;height:0;pointer-events:none;z-index:5}.burst i{position:absolute;width:7px;height:7px;border-radius:2px;background:var(--rc);box-shadow:0 0 8px var(--rc);animation:bst var(--t) ease-out forwards;transform:rotate(var(--a))}
+.pko{position:relative}.pkbtns{display:flex;gap:6px;width:100%}.pkbtns button{flex:1;min-height:42px;padding:0 6px}
+.mgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 0}.mc{width:150px;height:205px;perspective:900px}
+.mcin{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.3,1.2);transform-style:preserve-3d}.mc.flip .mcin{transform:rotateY(180deg)}
+.mcf{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px}
+.mcb{background:linear-gradient(160deg,#2a2016,#0e130d);border:1px solid #5a4a2a;animation:mcw 1.2s ease-in-out infinite}@keyframes mcw{50%{transform:translateY(-3px)}}
+.mcr{transform:rotateY(180deg);background:linear-gradient(180deg,rgba(14,19,13,.95),color-mix(in srgb,var(--rc) 25%,#0e130d));border:2px solid var(--rc);box-shadow:0 0 18px color-mix(in srgb,var(--rc) 55%,transparent)}
+.mcr canvas{width:100%;border-radius:6px}.mcr b{font-size:14px;text-align:center}.mcr small{color:var(--mute);font-size:11px}.mcr button{min-height:30px;padding:0 10px;font-size:12px}.burst{position:absolute;left:50%;top:62%;width:0;height:0;pointer-events:none;z-index:5}.burst i{position:absolute;width:7px;height:7px;border-radius:2px;background:var(--rc);box-shadow:0 0 8px var(--rc);animation:bst var(--t) ease-out forwards;transform:rotate(var(--a))}
 @keyframes bst{from{transform:rotate(var(--a)) translateX(0) scale(1);opacity:1}to{transform:rotate(var(--a)) translateX(var(--d)) scale(.3);opacity:0}}
 .divin{background:linear-gradient(90deg,#fff0a0,#bff6ff,#f0c8ff,#fff0a0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;font-weight:800;animation:divs 3s linear infinite}@keyframes divs{to{background-position:300% 0}}
 .myth.divf{background:radial-gradient(circle,rgba(255,250,220,.95),rgba(255,230,140,.5) 40%,rgba(255,230,140,0) 75%);animation-duration:2.6s}
@@ -1045,6 +1051,7 @@ const WEAP=[
  {id:'minigun',g:2,n:'Minigun',price:9000,d:'150 balles, une pluie de plomb.',dmg:.5,rate:.04,mag:150,rel:3,pel:1,sp:.12,life:.85,spd:880,pierce:0,tr:'255,230,150',gl:26,gc:'#3a3d42',lw:1.8},
  {id:'grenades',g:2,n:'Lance-grenades',price:8000,d:'Grenades qui explosent sur une petite zone.',dmg:4,rate:.8,mag:6,rel:1.8,pel:1,sp:.04,life:.7,spd:520,pierce:0,tr:'170,200,90',gl:22,gc:'#3e4a26',boom:95},
  {id:'roquettes',g:2,n:'Lance-roquettes',price:12000,d:'Roquettes qui accélèrent et font une énorme explosion.',dmg:7,rate:1.2,mag:3,rel:2.2,pel:1,sp:.03,life:1.4,spd:380,pierce:0,tr:'255,120,60',gl:30,gc:'#4a4f3a',boom:140,rocket:1,lw:4},
+ {id:'archange',g:3,pack:1,rar:5,n:'Archange',price:0,d:'L\'arme la plus rare du jeu : un rayon d\'or divin qui traverse tout et explose. 0,001 % de chance.',dmg:4,rate:.18,mag:20,rel:1.2,pel:1,sp:.03,life:1.4,spd:1400,pierce:99,tr:'255,240,180',gl:30,gc:'#e8d090',lw:4.5,tip:'#fff6c8',boom:70,divine:1},
  {id:'canonscie',g:3,pack:1,rar:1,n:'Canon scié',price:0,d:'Neuf plombs qui balaient tout de près.',dmg:.85,rate:.75,mag:2,rel:1.3,pel:9,sp:.2,life:.3,spd:700,pierce:0,tr:'255,160,70',gl:16,gc:'#3a2a1e',kb:20},
  {id:'uzi',g:3,pack:1,rar:1,n:'Uzi doubles',price:0,d:'Deux mini-mitraillettes, un déluge de balles.',dmg:.45,rate:.06,mag:40,rel:1.6,pel:2,sp:.12,life:.75,spd:820,pierce:0,tr:'255,235,160',gl:12,gc:'#202224',dual:1},
  {id:'harpon',g:3,pack:1,rar:1,n:'Harpon',price:0,d:'Un harpon qui traverse et repousse fort.',dmg:3.5,rate:.8,mag:4,rel:1.5,pel:1,sp:.03,life:1.1,spd:700,pierce:3,tr:'170,220,255',gl:24,gc:'#2a4a5a',lw:3.5,bolt:1,kb:60},
@@ -1376,7 +1383,7 @@ function passScreen(msg,isErr){const d=PASS.data;state='menu';
  <p role="status" class="bpmsg" style="color:${isErr?'#ff7a5a':'#9fe0a5'}">${msg?escH(msg):''}</p>
  ${PASS.tab==='rw'?`<h3 class="trh">Passe gratuit</h3><div class="track">${d.tiers.map(tierCard).join('')}</div>${premHTML(d)}${claim+premCount(d)>1?`<div style="text-align:center;margin-top:12px"><button class="go" id="bp_all">Tout récupérer (${claim+premCount(d)})</button></div>`:''}`
  :PASS.tab==='df'?`<div class="dfs">${defis}</div><p class="bpx" style="text-align:center;margin-top:10px">Nouveaux défis dans ${reset||'—'}</p>`
- :`<div class="pks">${[['s','Pack de skins','Un skin exclusif au hasard parmi 15, du Commun au Divin.'],['w','Pack d\'armes','Une arme exclusive au hasard parmi 10, du Rare au Mythique.']].map(([k,n,dsc])=>`<div class="pkc pc${k}"><div class="pki">${packSVG(k,92)}</div><b>${n}</b><small>${dsc}</small><span class="pkn">× ${pk[k]||0}</span><button class="go" data-open="${k}" ${pk[k]?'':'disabled'}>Ouvrir</button></div>`).join('')}</div>
+ :`<div class="pks">${[['s','Pack de skins','Un skin exclusif au hasard parmi 15, du Commun au Divin.'],['w','Pack d\'armes','Une arme exclusive au hasard parmi 11, du Rare au Divin.']].map(([k,n,dsc])=>`<div class="pkc pc${k}"><div class="pki">${packSVG(k,92)}</div><b>${n}</b><small>${dsc}</small><span class="pkn">× ${pk[k]||0}</span><div class="pkbtns">${[1,3,5].map(n=>`<button class="go" data-open="${k}" data-n="${n}" ${(pk[k]||0)>=n?'':'disabled'}>Ouvrir ×${n}</button>`).join('')}</div></div>`).join('')}</div>
    <div class="odds"><b>Chances par rareté</b>${RAR.map((r,i)=>`<span style="color:${r[1]}"${i===5?' class="divin"':''}>${r[0]} ${String([55,28,12,4,1,0.001][i]).replace('.',',')} %</span>`).join('')}<small>Tu ne peux pas tomber sur un objet que tu as déjà. Si tu as toute la collection, tu reçois des jetons à la place.</small></div>`}
  </div><div style="margin-top:14px;text-align:center"><button class="ghost" id="fr_back" style="min-height:44px">Retour</button></div></div>`;ov.hidden=false;
  const tk=ov.querySelector('.track');if(tk){const c=tk.querySelector('.tr.ok')||tk.querySelector('.tr.cur');if(c)tk.scrollLeft=c.offsetLeft-tk.clientWidth/2+c.clientWidth/2}}
@@ -1393,6 +1400,25 @@ async function adminPass(act,m,bt){if(!ADM.on||!ACC.token)return;if(act==='reset
   const t=act==='max'?'Tous les paliers sont débloqués : va les récupérer dans le passe.':act==='packs'?'+5 packs de skins et +5 packs d\'armes ajoutés.':'Passe remis à zéro.';if(m){m.textContent=t;m.style.color='#9fe0a5'}if(ov.querySelector('#bpv')&&!ov.querySelector('#pko'))passScreen(t)}
  catch(e){if(m){m.textContent=e.code==='interdit'?"Ce compte n'est pas administrateur.":'Connexion au serveur impossible, réessaie.';m.style.color='#ff7a5a'}}
  if(bt){bt.disabled=false;if(act==='reset'){delete bt.dataset.ok;bt.textContent='Réinitialiser mon passe'}}}
+async function packOpenMulti(k,n){ov.querySelectorAll('[data-open]').forEach(b=>b.disabled=true);
+ let r;try{r=await rpc('bm_pack_open_n',{p_token:ACC.token,p_kind:k,p_n:n})}catch(e){passScreen(e.code==='pas_assez_packs'?`Il te faut ${n} packs de ce type.`:'Connexion au serveur impossible, réessaie.',true);return}
+ PASS.data=r.pass;applyShop(r.profile);passBtn();
+ const res=r.results.map(x=>({it:x.item?passItem(x.item):null,rar:x.rar==null?-1:x.rar,tok:x.tokens||0}));
+ const order=res.map((x,i)=>i).sort((a,b)=>res[a].rar-res[b].rar);
+ ov.innerHTML=`<div class="card" id="bpv"><div id="pko" class="pko"><h2>${n} ${k==='s'?'packs de skins':'packs d\'armes'}</h2><div class="pkintro"><div class="pkbox">${packSVG(k,170)}</div><div class="pkflash"></div></div>
+ <div class="mgrid" style="display:none">${res.map((x,i)=>`<div class="mc" data-i="${i}" style="--rc:${x.it?RAR[x.rar][1]:'#ffd27a'}"><div class="mcin"><div class="mcf mcb">${packSVG(k,70)}</div><div class="mcf mcr">${x.it?`<canvas width="240" height="130"></canvas><em class="rar${x.rar===5?' divin':''}" style="color:${RAR[x.rar][1]};border-color:${RAR[x.rar][1]}">${RAR[x.rar][0]}</em><b>${escH(x.it.n)}</b><button class="ghost" data-meq="${x.it.id}">Équiper</button>`:`${coinSVG(46)}<b>+${x.tok.toLocaleString('fr-FR')} jetons</b><small>Collection complète</small>`}</div></div></div>`).join('')}</div>
+ <div class="pres" hidden></div></div></div>`;ov.hidden=false;
+ ov.querySelectorAll('.mc').forEach(el=>{const x=res[+el.dataset.i];const cv=el.querySelector('canvas');if(cv&&x.it)drawItem(cv,x.it)});
+ const box=ov.querySelector('.pkbox'),intro=ov.querySelector('.pkintro');SFX.click&&SFX.click();
+ await new Promise(q=>setTimeout(q,1500));if(!ov.querySelector('#pko'))return;box.classList.add('pop');SFX.explode&&SFX.explode(false);
+ await new Promise(q=>setTimeout(q,450));if(!ov.querySelector('#pko'))return;intro.remove();const grid=ov.querySelector('.mgrid');grid.style.display='';
+ for(let j=0;j<order.length;j++){await new Promise(q=>setTimeout(q,j===order.length-1&&res[order[j]].rar>=3?1100:650));if(!ov.querySelector('#pko'))return;
+  const i=order[j],el=grid.querySelector(`.mc[data-i="${i}"]`),x=res[i];el.classList.add('flip');SFX.click&&SFX.click();
+  if(x.rar>=3){const fx=ov.querySelector('#pko'),rc=RAR[x.rar][1],rb=el.getBoundingClientRect(),fb=fx.getBoundingClientRect();
+   fx.insertAdjacentHTML('beforeend',`<div class="burst" style="--rc:${rc};left:${rb.left-fb.left+rb.width/2}px;top:${rb.top-fb.top+rb.height/2}px">${Array.from({length:x.rar>=5?90:x.rar>=4?46:26},(_,q)=>`<i style="--a:${(q*137.5)%360}deg;--d:${90+Math.random()*180}px;--t:${.7+Math.random()*.7}s"></i>`).join('')}</div>${x.rar>=5?'<div class="myth divf"></div>':x.rar>=4?'<div class="myth"></div>':''}`);SFX.buy();
+   setTimeout(()=>{fx.querySelectorAll('.burst,.myth').forEach(z=>z.remove())},2200)}}
+ const left=(PASS.data.packs||{})[k]||0,best=res.reduce((m,x)=>Math.max(m,x.rar),-1);SFX.buy();
+ const pr=ov.querySelector('.pres');pr.innerHTML=`<p style="margin:6px 0 10px;color:${best>=0?RAR[best][1]:'#ffd27a'};font-weight:800">${best>=3?'Énorme tirage !':best>=2?'Joli tirage !':'Tirage terminé.'}</p><div class="lx">${[1,3,5].filter(m=>left>=m).map(m=>`<button class="ghost" data-open="${k}" data-n="${m}" style="min-height:44px">Ouvrir ×${m}</button>`).join(' ')} <button class="go" id="pk_back">Retour au passe</button></div>`;pr.hidden=false}
 async function packOpen(k){const b=ov.querySelector(`[data-open="${k}"]`);if(b){b.disabled=true;b.textContent='…'}
  let r;try{r=await rpc('bm_pack_open',{p_token:ACC.token,p_kind:k})}catch(e){passScreen(e.code==='pas_de_pack'?'Tu n\'as plus de pack de ce type.':'Connexion au serveur impossible, réessaie.',true);return}
  PASS.data=r.pass;applyShop(r.profile);passBtn();
@@ -1412,7 +1438,7 @@ async function packOpen(k){const b=ov.querySelector(`[data-open="${k}"]`);if(b){
   if(x<1)requestAnimationFrame(step);else{rl.style.transform=`translateX(${-(WIN*cw-reel.clientWidth/2+cw/2)}px)`;showWin()}};requestAnimationFrame(step);
  function showWin(){const res=ov.querySelector('.pres');if(!res)return;SFX.buy();
   if(won){const rc=RAR[won.rar];const fx=ov.querySelector('#pko');fx.insertAdjacentHTML('beforeend',`<div class="burst" style="--rc:${rc[1]}">${Array.from({length:won.rar>=5?90:won.rar>=3?46:26},(_,i)=>`<i style="--a:${(i*137.5)%360}deg;--d:${120+Math.random()*220}px;--t:${.7+Math.random()*.7}s"></i>`).join('')}</div>${won.rar>=5?'<div class="myth divf"></div>':won.rar>=4?'<div class="myth"></div>':''}`);setTimeout(()=>{const b=fx.querySelector('.burst');if(b)b.remove();const m=fx.querySelector('.myth');if(m)m.remove()},2200);
-   res.innerHTML=`<div class="win" style="--rc:${rc[1]}"><div class="rays"></div><canvas width="240" height="130"></canvas><em class="rar" style="color:${rc[1]};border-color:${rc[1]}">${rc[0]}</em><b>${escH(won.n)}</b><small>${escH(won.d)}</small></div><div class="lx"><button class="go" id="pk_eq">Équiper</button> ${(PASS.data.packs||{})[k]?`<button class="ghost" data-open="${k}" style="min-height:44px">Ouvrir un autre (${PASS.data.packs[k]})</button> `:''}<button class="ghost" id="pk_back" style="min-height:44px">Retour au passe</button></div>`;
+   res.innerHTML=`<div class="win" style="--rc:${rc[1]}"><div class="rays"></div><canvas width="240" height="130"></canvas><em class="rar" style="color:${rc[1]};border-color:${rc[1]}">${rc[0]}</em><b>${escH(won.n)}</b><small>${escH(won.d)}</small></div><div class="lx"><button class="go" id="pk_eq">Équiper</button> ${[1,3,5].filter(m=>((PASS.data.packs||{})[k]||0)>=m).map(m=>`<button class="ghost" data-open="${k}" data-n="${m}" style="min-height:44px">Ouvrir ×${m}</button>`).join(' ')} <button class="ghost" id="pk_back" style="min-height:44px">Retour au passe</button></div>`;
    drawItem(res.querySelector('canvas'),won);res.dataset.id=won.id;res.dataset.k=k}
   else res.innerHTML=`<div class="win"><b>Collection complète !</b><small>Tu as déjà tout ce pack : tu reçois ${r.tokens.toLocaleString('fr-FR')} jetons à la place.</small></div><div class="lx"><button class="ghost" id="pk_back" style="min-height:44px">Retour au passe</button></div>`;
   res.hidden=false}}
@@ -1449,7 +1475,7 @@ function drawPlayer(c,x,y,ang,r,sk,w){c.save();c.translate(x,y);
  if(sk.fx==='ghost'){c.translate(0,Math.sin(time*3)*1.5);c.globalAlpha=.72}
  c.rotate(ang);
  c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.arc(4,5,r,0,7);c.fill();
- c.fillStyle=w.gc;if(w.dual){c.fillRect(6,-8,w.gl+6,5);c.fillRect(6,3,w.gl+6,5)}else{c.fillRect(6,-3,w.gl+6,6);if(w.tip){c.fillStyle=w.tip;c.fillRect(w.gl+8,-1.5,4,3)}if(w.boom){c.fillStyle='#2a2e1e';c.fillRect(w.gl,-4.5,8,9)}}
+ if(w.divine){c.save();c.shadowColor='#fff3b0';c.shadowBlur=14+6*Math.sin(time*6)}c.fillStyle=w.gc;if(w.dual){c.fillRect(6,-8,w.gl+6,5);c.fillRect(6,3,w.gl+6,5)}else{c.fillRect(6,-3,w.gl+6,6);if(w.tip){c.fillStyle=w.tip;c.fillRect(w.gl+8,-1.5,4,3)}if(w.boom){c.fillStyle=w.divine?'#fff2c0':'#2a2e1e';c.fillRect(w.gl,-4.5,8,9)}}if(w.divine){c.fillStyle='rgba(255,255,255,.85)';c.fillRect(10,-1,w.gl-4,2);c.restore()}
  const bodyP=()=>{c.beginPath();c.ellipse(0,0,r*.8,r*1.1,0,0,7)};
  if(sk.fx){c.save();bodyP();c.clip();fxFill(c,sk,r);c.restore();bodyP();c.strokeStyle=`rgba(${auraOf(sk)},.9)`;c.lineWidth=1.2;c.stroke()}
  else{if(sk.glow){c.shadowColor=`rgb(${sk.glow})`;c.shadowBlur=14}c.fillStyle=sk.body;bodyP();c.fill();c.shadowBlur=0}
@@ -1652,7 +1678,8 @@ ov.addEventListener('click',e=>{
  const ap2=e.target.closest('[data-ap2]');if(ap2){adminPass(ap2.dataset.ap2,null,ap2);return}
  const pt=e.target.closest('[data-ptab]');if(pt){PASS.tab=pt.dataset.ptab;passScreen();return}
  const dcl=e.target.closest('[data-dclaim]');if(dcl){dcl.disabled=true;dailyClaim(+dcl.dataset.dclaim);return}
- const op=e.target.closest('[data-open]');if(op){packOpen(op.dataset.open);return}
+ const op=e.target.closest('[data-open]');if(op){const n=+(op.dataset.n||1);if(n>1)packOpenMulti(op.dataset.open,n);else packOpen(op.dataset.open);return}
+ const meq=e.target.closest('[data-meq]');if(meq){const id=meq.dataset.meq;meq.disabled=true;rpc('bm_equip',{p_token:ACC.token,p_item:id}).then(pr=>{applyShop(pr);stats();ov.querySelectorAll('[data-meq]').forEach(b=>{b.textContent=b.dataset.meq===id?'Équipé ✓':'Équiper';b.disabled=b.dataset.meq===id})}).catch(()=>{meq.disabled=false});return}
  if(e.target.closest('#pk_back')){PASS.tab='pk';passScreen();return}
  if(e.target.closest('#pk_eq')){const res=ov.querySelector('.pres'),id=res.dataset.id,k=res.dataset.k;rpc('bm_equip',{p_token:ACC.token,p_item:id}).then(pr=>{applyShop(pr);stats();PASS.tab='pk';passScreen('Équipé : '+passItem(id).n+' !')}).catch(()=>passScreen('Impossible d\'équiper, réessaie.',true));return}
  if(e.target.closest('#bp_all')){const d=PASS.data,lv=passLv(d),P=d.prem;e.target.closest('#bp_all').disabled=true;const ft=d.tiers.filter(t=>t.tier<=lv&&!d.claimed.includes(t.tier)).map(t=>t.tier),pt=P&&P.owned?P.tiers.filter(t=>t.tier<=premLv(d)&&!P.claimed.includes(t.tier)).map(t=>t.tier):[];
